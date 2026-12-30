@@ -41,7 +41,6 @@ input,select,textarea{font-family:inherit;font-size:16px;border-radius:10px;bord
 .cityProg{display:flex;align-items:center;gap:8px;font-family:var(--num);font-weight:700;font-size:13px}
 .cityProg .bar{width:110px;height:12px;border-radius:8px;background:#0B1030;border:2px solid var(--ink);overflow:hidden}
 .cityProg .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--volt),#FFE38A);transition:width .8s}
-#classBanner{font-size:13px;font-weight:700;background:var(--resist);color:var(--ink);padding:6px 10px;border-radius:10px}
 /* map */
 #screenMap{max-width:1180px;margin:0 auto;padding:16px}
 .mapHero{position:relative;border-radius:22px;overflow:hidden;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#0A0F2E}
@@ -178,7 +177,7 @@ input,select,textarea{font-family:inherit;font-size:16px;border-radius:10px;bord
 .alert .box{background:#2A0D1C;border:3px solid var(--warn);border-radius:18px;padding:16px 18px;max-width:420px;text-align:center;box-shadow:0 6px 0 var(--ink);margin:12px}
 .alert h3{margin:0 0 6px;color:var(--warn);font-family:var(--num);letter-spacing:.06em}
 .alert p{margin:0 0 12px;line-height:1.6;font-size:14px}
-.toolbar{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:8px}
+.toolbar{display:flex;gap:8px;margin-top:2px;overflow-x:auto;padding:10px 6px 8px 0}
 .tool{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:74px;padding:8px 6px;background:var(--panel);border:2px solid var(--line);touch-action:none;position:relative}
 .tool .n{font-size:14px;font-weight:700;padding:6px 0}
 .wireTool{border:2px dashed #7AD7FF;background:#17305E}
@@ -256,6 +255,24 @@ textarea{width:100%;min-height:90px;font-size:13px}
 .plan{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
 .plan li{display:flex;gap:10px;background:#141B45;border-radius:10px;padding:8px 10px;font-size:14px}
 .plan li b{font-family:var(--num);color:var(--volt);min-width:56px}
+/* 答錯後的說明、通關畫面 */
+.cbox{padding-bottom:0}.cbox>.qbtns{position:sticky;bottom:0;margin:10px -22px 0;padding:10px 22px 18px;background:linear-gradient(transparent,var(--panel) 22%)}
+.cbox .bwall.cel{margin-top:4px}.cbox .bcard.big{padding:4px 8px}.cbox .bcard.big img{width:84px;height:84px}
+.altTag{display:inline-block;margin:0 0 6px!important;padding:2px 10px;border-radius:999px;background:#17305E;color:#BFE9FF;font-size:13px!important;font-weight:700}
+.qwork{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#15204F;border:2px solid var(--ohmi);animation:pop .25s ease-out}
+.qwork b{color:var(--ohmi);font-size:15px}.qwork p{margin:6px 0 0!important;font-size:15px;line-height:1.65}.qwork p.m{color:#FFB4A8}
+.dscene{display:block;width:calc(100% + 44px);margin:-22px -22px 14px;border-radius:20px 20px 0 0;background:#0A0F2E}
+.dscene .off{filter:brightness(.38) saturate(.6)}
+.dscene .on{opacity:var(--lit);animation:lightUp 1.5s .35s both}
+@media (max-height:800px){.dscene{height:180px}.cbox .cimg.wide{height:180px}}
+@keyframes lightUp{0%{opacity:0}18%{opacity:.5}26%{opacity:.1}42%{opacity:.6}50%{opacity:.25}100%{opacity:var(--lit)}}
+.prow{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:#141B45;border:2px solid var(--line);text-align:left;font-size:15px;line-height:1.6}
+.prow b{color:var(--ohmi);font-size:14px}.prow p{margin:2px 0 0}.prow em{font-style:normal;font-weight:700;color:var(--volt)}
+.frow{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 0;font-size:15px;font-weight:700;flex-wrap:wrap}
+.lamps{display:flex;gap:6px}.lamps i{width:20px;height:26px;border-radius:5px;background:#141B45;border:2px solid #4A57A0}
+.lamps i.on{background:var(--volt);border-color:#FFE38A;box-shadow:0 0 12px rgba(255,197,61,.7);animation:lampOn .3s both}
+@keyframes lampOn{from{background:#141B45;border-color:#4A57A0;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.dscene .on,.lamps i.on,.qwork{animation:none}}
 /* celebrate */
 .celebrate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,197,61,.25),rgba(6,9,30,.85));padding:16px}
 .cbox{background:var(--panel);border:4px solid var(--volt);border-radius:24px;padding:22px;text-align:center;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 8px 0 var(--ink),0 0 60px rgba(255,197,61,.4);animation:pop .4s}
@@ -307,7 +324,7 @@ button,.tool,summary,.mcard,.bcard,.seg{-webkit-user-select:none;user-select:non
 img{-webkit-touch-callout:none;-webkit-user-drag:none}
 /* 觸控目標至少 44px */
 button{min-height:44px}
-button.small,.seg button,.tabs button,#btnHome,#btnBase,#btnSfx,#btnTeacher{min-height:44px;min-width:48px;padding:8px 14px;font-size:15px}
+button.small,.seg button,.tabs button,#btnHome,#btnBase,#btnSfx{min-height:44px;min-width:48px;padding:8px 14px;font-size:15px}
 .seg button{padding:8px 16px}
 summary{min-height:44px;display:flex;align-items:center}
 select{min-height:44px}
@@ -383,10 +400,8 @@ textarea{font-size:16px}
   <button id="btnBase" aria-label="返回理化實驗基地">理化實驗基地</button>
   <button id="btnHome" aria-label="回到城市地圖">城市地圖</button>
   <div class="brand">電力特攻隊：歐姆都市 <small>POWER CITY — OHM MISSION</small></div>
-  <div id="classBanner" hidden></div>
   <div class="cityProg" title="城市恢復進度"><span id="progTxt" class="num">0/7</span><div class="bar"><i id="progBar"></i></div></div>
   <button id="btnSfx" aria-pressed="true">音效：開</button>
-  <button id="btnTeacher">教師</button>
 </header>
 
 <main id="screenMap">
@@ -551,13 +566,15 @@ const isRes=c=>c.type==='resistor'||c.type==='bulb';
 
 /* ================= 學習紀錄（本機儲存） ================= */
 const STORE='ohmcity_v1';
-function defP(){return {name:'',done:{},log:[],errors:{},hints:0,hintsBy:{},attempts:{},badges:[],predictions:[],chall:{solved:0,skill:1,tries:0,hints:0},dataStage:0,exit:[],experiments:0,shorts:0,seenIntro:false,compBuilt:0};}
+function defP(){return {name:'',done:{},log:[],errors:{},hints:0,hintsBy:{},attempts:{},badges:[],predictions:[],errV:2,chall:{solved:0,skill:1,tries:0,hints:0},dataStage:0,exit:[],experiments:0,shorts:0,seenIntro:false,compBuilt:0};}
 function loadP(){try{const s=localStorage.getItem(STORE);if(s){const d=defP(),o=JSON.parse(s);if(!o||typeof o!=='object')return d;const p=Object.assign(d,o);
   const MIG={'DATA SCIENTIST':'數據科學家','POWER MASTER':'電力大師'};if(!Array.isArray(p.badges))p.badges=[];p.badges=[...new Set(p.badges.map(b=>MIG[b]||b))];
   for(const k of ['log','predictions','exit'])if(!Array.isArray(p[k]))p[k]=[];for(const k of ['done','errors','hintsBy','attempts'])if(!p[k]||typeof p[k]!=='object')p[k]={};
+  /* 舊版把開場預測猜錯也算成概念錯誤：讀到舊紀錄時扣回一次 */
+  if(!o.errV){for(const x of p.predictions)if(x&&!x.ok&&p.errors[x.type]>0)p.errors[x.type]--;p.errV=2;}
   p.chall=Object.assign(defP().chall,p.chall||{});return p;}}catch(e){}return defP();}
 let P=loadP();
-function saveP(){try{localStorage.setItem(STORE,JSON.stringify(P));}catch(e){if(!saveP.failed){saveP.failed=true;setTimeout(()=>sysToast('這台平板目前無法儲存進度，關掉網頁後紀錄會消失。可以先抄下學習代碼，或告訴老師。'),300);}}}
+function saveP(){try{localStorage.setItem(STORE,JSON.stringify(P));}catch(e){if(!saveP.failed){saveP.failed=true;setTimeout(()=>sysToast('這台平板目前無法儲存進度，關掉網頁後紀錄會消失。可以先到「學習成果」截圖，或告訴老師。'),300);}}}
 function sysToast(t){let d=document.getElementById('sysToast');if(!d){d=document.createElement('div');d.id='sysToast';d.setAttribute('role','status');document.body.appendChild(d);}d.textContent=t;d.hidden=false;clearTimeout(sysToast.t);sysToast.t=setTimeout(()=>d.hidden=true,9000);d.onclick=()=>d.hidden=true;}
 /* ===== 音效（Freesound CC0 素材，來源見 AUDIO.md）=====
    每個動作一個音效；同類聲音輪流或微調音高避免重複；同時最多 6 個聲音；按鈕聲有頻率限制。 */
@@ -682,7 +699,7 @@ function compSVG(c,deg){
   const term=p=>((deg.get(p.x+','+p.y)||0)>=2?'term':'term open');
   let lblOff=c.type==='resistor'&&c.device?-40:-34;
   if(vert&&(SM?!c.device:true)&&!c.device){const gx=mx/G,right=ang===90;if((gx>=14&&right&&SM)||(gx<=4&&!right)){lblOff=-lblOff;anc=anc==='start'?'end':'start';}}
-  if(!vert&&my/G<=1.01){lblOff=-lblOff+(SM?6:0);}
+  if(!vert&&my/G<=1.01){lblOff=-lblOff+(SM?6:0)+(c.type==='ammeter'||c.type==='voltmeter'?(SM?14:12):8);}
   const lab=lines.map((l,i)=>{const lh=SM?26:20;const y=vert?(i-(lines.length-1)/2)*lh:(lblOff>0?i*lh:-i*lh);return `<text class="${l[1]}" text-anchor="${anc}" y="${y}">${l[0]}</text>`;}).join('');
   return `<g class="comp" data-kind="comp" data-id="${c.id}" transform="translate(${mx} ${my}) rotate(${ang})">
   <rect class="hit" x="-56" y="-32" width="112" height="64" rx="14"/>${sel?'<rect class="selbox" x="-58" y="-34" width="116" height="68" rx="16"/>':''}
@@ -883,11 +900,13 @@ function renderInspector(){
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const tolOf=x=>Math.max(0.002,Math.abs(x)*0.02);
 const fmtA=x=>String(+x.toFixed(4));
-function m1Groups(){const g={};P.log.filter(e=>e.m==='m1'&&e.R===10).forEach(e=>{const k=vk(e.V);(g[k]=g[k]||[]).push(e);});
+/* 關卡進行中按「清除」時，先前的數據留在 S.keep，題目的表格和進度判定仍用得到 */
+const mLog=()=>[...(S.keep||[]),...P.log];
+function m1Groups(){const g={};mLog().filter(e=>e.m==='m1'&&e.R===10).forEach(e=>{const k=vk(e.V);(g[k]=g[k]||[]).push(e);});
   return Object.values(g).map(a=>({V:a.reduce((s,e)=>s+e.V,0)/a.length,I:a.reduce((s,e)=>s+e.I,0)/a.length})).sort((a,b)=>a.V-b.V);}
 const MISSIONS=[
 {id:'m0',name:'電力訓練營',level:'第 0 關・新手教學',topic:'接出第一個電路',char:'ohmi',tutorial:true,
- intro:`<div class="concept"><p>把電路想成<b>水管裡的水流</b>：</p><dl><dt style="color:#FFC53D">電壓 V（伏特）</dt><dd>推動電流的力量，像水壓。電池提供電壓，1 顆是 1.5 V。</dd><dt style="color:#FF6F59">電流 I（安培 A）</dt><dd>每秒流過的電量，像水流的大小。用安培計量。</dd><dt style="color:#2EC4B6">電阻 R（歐姆 Ω）</dt><dd>阻礙電流的程度，像水管變窄的地方。</dd></dl><p>電流要有一條從電池 + 極出發、繞一圈回到 − 極的<b>封閉路線</b>才會流動。</p></div>`,
+ intro:`<div class="concept"><p>把電路想成<b>水管裡的水流</b>：</p><dl><dt style="color:#FFC53D">電壓 V（伏特）</dt><dd>驅使電流流動的原因，像水壓差。電池提供電壓，1 顆是 1.5 V。</dd><dt style="color:#FF6F59">電流 I（安培 A）</dt><dd>每秒流過的電量，像水流的大小。用安培計量。</dd><dt style="color:#2EC4B6">電阻 R（歐姆 Ω）</dt><dd>阻礙電流的程度，像水管變窄的地方。</dd></dl><p>電流要有一條從電池 + 極出發、繞一圈回到 − 極的<b>封閉路線</b>才會流動。</p></div>`,
  story:'先學會接電路：用導線把電池和電阻接成一圈，再裝上安培計和伏特計。',
  limits:{battery:1,resistor:0,bulb:0,switch:0,voltmeter:1,ammeter:1},resValues:[10],
  build:()=>({wires:[],comps:[bat(3,6,3,4),res(13,4,13,6,10)]}),
@@ -912,7 +931,7 @@ const MISSIONS=[
   {t:'記錄 3 組不同電壓的數據',ok:k=>distinctV(k.log.filter(e=>e.m==='m1'&&e.R===10))>=3,say:'數據夠了！接下來從數據找規律。',hint:['每換一次電池數，按一次「記錄」。','1、2、3 顆各記一次。']},
   {t:'找規律：電壓變 2 倍，電流變幾倍？',hint:['在數據表找這兩組的 I。','幾倍 = 後面的 I ÷ 前面的 I。'],
    quiz:()=>{const u=m1Groups();let a=u[0],b=u[u.length-1];for(let i=0;i<u.length;i++)for(let j=i+1;j<u.length;j++)if(near(u[j].V/u[i].V,2,0.15)){a=u[i];b=u[j];i=u.length;break;}
-    const r=b.I/a.I;return {q:`數據中 V 從 ${f2(a.V)} V 變成 ${f2(b.V)} V（約 ${nf(b.V/a.V)} 倍），I 從 ${fI(a.I)} 變成 ${fI(b.I)}。I 變成原來的幾倍？`,ans:r,tol:0.15,unit:'倍',err:'VIR',
+    const r=b.I/a.I;return {q:`數據中 V 從 ${f2(a.V)} V 變成 ${f2(b.V)} V（約 ${nf(b.V/a.V)} 倍），I 從 ${fI(a.I)} 變成 ${fI(b.I)}。I 變成原來的幾倍？`,ans:r,tol:0.15,unit:'倍',err:'VIR',work:`幾倍 = 後面的 I ÷ 前面的 I = ${fI(b.I)} ÷ ${fI(a.I)} ≈ ${nf(r)} 倍。`,
      right:`對！約 ${nf(r)} 倍。電壓變幾倍，電流就變幾倍：電流與電壓成正比。`,diag:v=>near(v,b.I-a.I,0.01)?'你算的是「增加多少」。幾倍要用除法：後 ÷ 前。':near(v,a.I/b.I,0.05)?'除反了：幾倍 = 後面的 I ÷ 前面的 I。':null};}},
   {t:'計算每一組的 V ÷ I',hint:['照第一列的算法：電壓 ÷ 電流。','例如 3.00 ÷ 0.300 = ？'],
    quiz:()=>({q:'照第一列的算法，算出其他幾組的 V ÷ I。每一組大約都是多少？',data:'ratio',ans:10,tol:0.8,unit:'',onRight:()=>{S.ratio=true;renderData();},
@@ -925,7 +944,7 @@ const MISSIONS=[
     right:'約 0.3 A。從圖上就能讀出還沒量過的數值，這是畫圖的好處。',diag:v=>near(v,3,0.3)?'3 是橫軸的電壓。要往上找到虛線，再往左讀縱軸的電流。':near(v,30,3)?'單位再確認一次：縱軸是安培（A）。':null})}],
  q:{q:'另一棟住宅的設備是 20Ω，接 4 顆電池串聯（6V），I = ?',ans:0.3,tol:0.006,unit:'A',type:'VIR',verify:'lab',hints:['已知 V、R，要求 I。','V = I × R，所以 I = ?','I = V ÷ R','6 ÷ 20 = ?'],
   diag:v=>near(v,120,1)?'120A 是 V × R 的結果。求 I，該乘還是除？':near(v,3.333,0.05)?'你算了 R ÷ V。求 I，哪個除以哪個？':near(v,0.6,0.01)?'0.6A 是 10Ω 的結果，這題的設備是 20Ω。':near(v,0.075,0.002)?'0.075A 是只有 1 顆電池（1.5V）的結果，這題是 4 顆。':null,
-  variant:()=>{const R=pick([20,30,50]),n=pick([2,3,4]),V=1.5*n;return {q:`設備 ${R}Ω，接 ${n} 顆電池串聯（${f2(V)}V），I = ?`,ans:V/R,tol:tolOf(V/R),unit:'A'};}},
+  variant:()=>{const R=pick([20,30,50]),n=pick([2,3,4]),V=1.5*n;return {why:`I = V ÷ R = ${V} ÷ ${R} = ${fmtA(V/R)} A。`,q:`設備 ${R}Ω，接 ${n} 顆電池串聯（${f2(V)}V），I = ?`,ans:V/R,tol:tolOf(V/R),unit:'A'};}},
  badge:'歐姆新手',win:'溫度不變時，導體的電流與兩端電壓成正比：V = I × R（歐姆定律）。'},
 
 {id:'m2',name:'醫療中心',level:'第 2 關',topic:'電池串聯',char:'amp',
@@ -941,7 +960,7 @@ const MISSIONS=[
   {t:'串聯電池，讓設備電壓 = 6V',ok:k=>near(k.loadV,6,0.05),say:'6V！串聯時，總電壓 = 各電池電壓相加。看安培計：和你開場預測的電流一樣嗎？I = 6 ÷ 20 = 0.3 A。',hint:['電池一顆接一顆（+ 接 −）。','把電池拖到左側導線上，方向和原本的一致。']}],
  q:{q:'備用設備是 50Ω，用 3 顆電池串聯供電，I = ?',ans:0.09,tol:0.002,unit:'A',type:'battery_series',verify:'lab',hints:['3 顆串聯，總電壓是多少？','已知 V、R，要求 I。','I = V ÷ R','4.5 ÷ 50 = ?'],
   diag:v=>near(v,0.03,0.002)?'0.03A 只算了 1 顆電池。3 顆串聯，總電壓是多少？':near(v,0.225,0.003)?'0.225A 是 20Ω 的結果，這題的設備是 50Ω。':near(v,0.12,0.002)?'0.12A 是 4 顆電池的結果，這題是 3 顆。':near(v,225,1)?'你算了 V × R。求 I 該怎麼算？':near(v,11.11,0.1)?'你算了 R ÷ V。求 I，哪個除以哪個？':near(v,0.9,0.01)?'小數點位置再檢查一次：4.5 ÷ 50 比 1 大還是小很多？':null,
-  variant:()=>{const n=pick([2,3,4]),R=pick([10,30,50]),V=1.5*n;return {q:`設備 ${R}Ω，用 ${n} 顆電池串聯供電，I = ?`,ans:V/R,tol:tolOf(V/R),unit:'A'};}},
+  variant:()=>{const n=pick([2,3,4]),R=pick([10,30,50]),V=1.5*n;return {why:`總電壓 = 1.5 × ${n} = ${V} V；I = ${V} ÷ ${R} = ${fmtA(V/R)} A。`,q:`設備 ${R}Ω，用 ${n} 顆電池串聯供電，I = ?`,ans:V/R,tol:tolOf(V/R),unit:'A'};}},
  badge:null,win:'電池串聯：總電壓 = 各電池電壓相加。'},
 
 {id:'m3',name:'地鐵站',level:'第 3 關',topic:'電池並聯',char:'volt',
@@ -958,7 +977,7 @@ const MISSIONS=[
  extra:{t:'選做挑戰：4 顆全用上，讓設備電壓 = 3V',ok:k=>k.activeBats>=4&&near(k.loadV,3,0.05),say:'厲害！2 顆串成一組、兩組再並聯：電壓 3V，電池又撐得久。'},
  q:{q:'號誌 30Ω，由 2 顆電池並聯供電。每一顆電池流出的電流是多少？',ans:0.025,tol:0.001,unit:'A',type:'battery_parallel',verify:'board',hints:['並聯時總電壓是多少？','總電流 I = V ÷ R = 1.5 ÷ 30','兩顆一樣的電池，平分總電流。','0.05 ÷ 2 = ?'],
   diag:v=>near(v,0.05,0.002)?'0.05A 是總電流。兩顆電池並聯，要平分。':near(v,0.1,0.003)?'0.1A 是把電壓當成 3V 了。並聯時電壓不會相加。':near(v,0.05/4,0.001)?'除太多次了：總電流 0.05A，兩顆平分。':near(v,45,1)?'你算了 V × R。求 I 該怎麼算？':null,
-  variant:()=>{const R=pick([10,20,50]),n=pick([2,3]),x=1.5/R/n;return {q:`設備 ${R}Ω，由 ${n} 顆電池並聯供電。每一顆電池流出的電流是多少？`,ans:x,tol:tolOf(x),unit:'A'};}},
+  variant:()=>{const R=pick([10,20,50]),n=pick([2,3]),x=1.5/R/n;return {why:`總電流 = 1.5 ÷ ${R} = ${fmtA(1.5/R)} A；${n} 顆平分：約 ${fmtA(x)} A。`,q:`設備 ${R}Ω，由 ${n} 顆電池並聯供電。每一顆電池流出的電流是多少？`,ans:x,tol:tolOf(x),unit:'A'};}},
  badge:null,win:'電池並聯：電壓不變，電流由各電池分擔，所以用得更久。'},
 
 {id:'m4',name:'工廠',level:'第 4 關',topic:'電阻串聯與分壓',char:'resist',track:'vdiv',
@@ -981,7 +1000,7 @@ const MISSIONS=[
     right:'對！串聯時電流相同，電阻越大，分到的電壓越大（電壓與電阻成正比）。',diag:()=>'I 一樣、R 變大，I × R 會怎樣？'})}],
  q:{q:'10Ω、20Ω、30Ω 三個電阻串聯在 6V，I = ?',ans:0.1,tol:0.003,unit:'A',type:'series_R',verify:'board',hints:['先求總電阻。','串聯：R總 = R₁ + R₂ + R₃','I = V ÷ R總','6 ÷ 60 = ?'],
   diag:v=>near(v,1.1,0.02)?(addErr('series_R'),'你把三個電阻各自的電流相加了。串聯時電流只有一條路，要先求總電阻。'):near(v,0.6,0.005)||near(v,0.3,0.005)||near(v,0.2,0.005)?'你只算了一個電阻。三個串聯，總電阻是多少？':near(v,360,2)?'你算了 V × R。求 I 該怎麼算？':null,
-  variant:()=>{const a=pick([10,20]),b=pick([30,50]),V=pick([3,4.5,6]),x=V/(a+b);return {q:`${a}Ω 和 ${b}Ω 串聯在 ${V}V，I = ?`,ans:x,tol:tolOf(x),unit:'A'};}},
+  variant:()=>{const a=pick([10,20]),b=pick([30,50]),V=pick([3,4.5,6]),x=V/(a+b);return {why:`R總 = ${a} + ${b} = ${a+b} Ω；I = ${V} ÷ ${a+b} ≈ ${fmtA(x)} A。`,q:`${a}Ω 和 ${b}Ω 串聯在 ${V}V，I = ?`,ans:x,tol:tolOf(x),unit:'A'};}},
  badge:'串聯工程師',win:'電阻串聯：R總 = R₁ + R₂；電流處處相同，電壓依電阻大小分配。'},
 
 {id:'m5',name:'商業區',level:'第 5 關',topic:'電阻並聯',char:'amp',
@@ -998,7 +1017,7 @@ const MISSIONS=[
   {t:'量一條支路的電壓',ok:k=>k.act.length>=2&&k.vmV.some(v=>near(v,3,0.05)),say:'每條支路都是 3V。',hint:['伏特計兩端接在一個電阻的兩端。']}],
  q:{q:'20Ω 和 30Ω 並聯在 3V，總電流 = ?',ans:0.25,tol:0.004,unit:'A',type:'parallel_R',verify:'unlock',hints:['並聯時，每條支路的電壓是多少？','20Ω 支路：I = 3 ÷ 20','30Ω 支路：I = 3 ÷ 30','總電流 = 0.15 + 0.1 = ?'],
   diag:v=>near(v,0.06,0.003)?(addErr('parallel_R'),'0.06A 是串聯的結果。並聯時每條支路都接 3V。'):near(v,0.15,0.003)?'0.15A 只是 20Ω 那條支路，還有 30Ω 支路。':near(v,0.1,0.003)?'0.1A 只是 30Ω 那條支路，還有 20Ω 支路。':near(v,0.3,0.004)?'0.3A 是兩個 20Ω 的結果，這題有一個是 30Ω。':null,
-  variant:()=>{const b=pick([10,30,60]),V=pick([3,6]),x=V/20+V/b;return {q:`20Ω 和 ${b}Ω 並聯在 ${V}V，總電流 = ?`,ans:x,tol:tolOf(x),unit:'A'};}},
+  variant:()=>{const b=pick([10,30,60]),V=pick([3,6]),x=V/20+V/b;return {why:`${V} ÷ 20 + ${V} ÷ ${b} = ${fmtA(V/20)} + ${fmtA(V/b)} = ${fmtA(x)} A。`,q:`20Ω 和 ${b}Ω 並聯在 ${V}V，總電流 = ?`,ans:x,tol:tolOf(x),unit:'A'};}},
  badge:'並聯工程師',win:'電阻並聯：各支路電壓相同，總電流 = 支路電流相加。'},
 
 {id:'m6',name:'研究中心',level:'第 6 關・偵探',topic:'用歐姆定律破案',char:'ohmi',noVals:true,
@@ -1021,7 +1040,7 @@ const MISSIONS=[
     diag:v=>near(v,100,1)?'你算了 R ÷ I。求 V 該怎麼算？':near(v,0.01,0.002)?'你算了 I ÷ R。V = I × R。':null})}],
  q:{q:'回到第一案：研究設備現在的電阻 = ?',ans:40,tol:0.6,unit:'Ω',type:'VIR',lock:false,noRatio:true,hints:['你量到了 V 和 I。','V、I、R 有什麼關係？','R = V ÷ I','6 ÷ 0.15 → 同乘 100 → 600 ÷ 15 = ?'],
   diag:v=>near(v,0.9,0.02)?'你算了 V × I，那不是電阻。':near(v,20,0.5)?'20Ω 是故障前的值，電流變了喔。':near(v,0.025,0.002)?'你算了 I ÷ V，再檢查一次。':null,
-  variant:()=>{const I=pick([0.1,0.12,0.2,0.3]);return {q:`另一台設備接 6V，電流 ${I}A，電阻 = ?`,ans:6/I,tol:tolOf(6/I),unit:'Ω'};}},
+  variant:()=>{const I=pick([0.1,0.12,0.2,0.3]);return {why:`R = V ÷ I = 6 ÷ ${I} = ${fmtA(6/I)} Ω。`,q:`另一台設備接 6V，電流 ${I}A，電阻 = ?`,ans:6/I,tol:tolOf(6/I),unit:'Ω'};}},
  badge:'電路偵探',win:'V 不變、I 變一半 → R 變兩倍（20Ω → 40Ω）；R 不變、I 變小 → V 變小。'},
 {id:'m7',name:'電阻工坊',level:'第 7 關',topic:'影響電阻大小的因素',char:'resist',
  story:'OHM 要幫工坊挑選電熱線（吹風機裡會發熱的那種線）。一次只改一個條件（長度、粗細、材質），找出什麼會影響電阻。',
@@ -1048,10 +1067,94 @@ const MISSIONS=[
     right:'金屬溫度越高，電阻越大。影響電阻的因素：長度、截面積、材質、溫度。',diag:()=>'燈絲變熱時，V ÷ I 變大還是變小？'})}],
  q:{q:'同一種鎳鉻電熱線，20 cm、0.2 mm² 時是 10 Ω。換成 60 cm、0.2 mm²，接 3 V，I = ?',ans:0.1,tol:0.003,unit:'A',type:'resist_factor',hints:['長度變 3 倍，電阻變幾倍？','R = 10 × 3 = 30 Ω','I = V ÷ R','3 ÷ 30 = ?'],
   diag:v=>near(v,0.3,0.006)?'0.3A 是 10 Ω 的結果。長度變了，電阻也會變。':near(v,0.9,0.02)?'長度變長，電阻應該變大，電流變小。':near(v,90,1)?'你算了 V × R。求 I 該怎麼算？':null,
-  variant:()=>{const L=pick([40,60,80]),A=pick([0.1,0.4]),V=pick([1.5,3]),R=10*(L/20)*(0.2/A);return {q:`同一種鎳鉻線，20 cm、0.2 mm² 時是 10 Ω。換成 ${L} cm、${A} mm²，接 ${V} V，I = ?`,ans:V/R,tol:tolOf(V/R),unit:'A'};}},
+  variant:()=>{const L=pick([40,60,80]),A=pick([0.1,0.4]),V=pick([1.5,3]),R=10*(L/20)*(0.2/A);return {why:`長度 ${L/20} 倍、截面積 ${A/0.2} 倍：R = 10 × ${L/20} ÷ ${A/0.2} = ${fmtA(R)} Ω；I = ${V} ÷ ${fmtA(R)} ≈ ${fmtA(V/R)} A。`,q:`同一種鎳鉻線，20 cm、0.2 mm² 時是 10 Ω。換成 ${L} cm、${A} mm²，接 ${V} V，I = ?`,ans:V/R,tol:tolOf(V/R),unit:'A'};}},
  badge:'電阻工匠',win:'影響電阻的因素：長度越長、截面積越小，電阻越大；材質不同電阻不同；金屬溫度越高電阻越大。'}
 
 ];
+/* ================= 答錯時的協助 =================
+   選擇題：剩一個選項時不能靠刪去法過關，先看原因，再換一題同概念的題目（MC_ALT）。
+   數字題：第 1 次指出錯誤、第 2 次加上提示、第 3 次示範算法，再換數字自己算（NUM_ALT）。
+   每題第一次作答的對錯記在 P.ft（只記一次），用在通關畫面、地圖亮度和學習成果；答錯不扣分。 */
+const iA=x=>P.unitMA?Math.round(x*1000)+' mA':fmtA(x)+' A';
+const MC_ALT={
+ m1:{5:[
+  {q:'已知電壓 V 和電阻 R，要求電流 I。哪個算式正確？',opts:['I = V ÷ R','I = V × R','I = R ÷ V'],ans:0,right:'由 V = I × R，兩邊同除以 R，就得到 I = V ÷ R。'},
+  {q:'電流 0.2 A 流過 10 Ω 的電阻，電阻兩端的電壓是多少？',opts:['2 V','50 V','0.02 V'],ans:0,right:'V = I × R = 0.2 × 10 = 2 V。'}]},
+ m3:{2:[
+  {q:'只用 1 顆電池時，電流是 0.06 A。再並聯 1 顆同樣的電池後，總電流和每顆電池的電流是？',opts:['總電流 0.06 A，每顆 0.03 A','總電流 0.12 A，每顆 0.06 A','總電流 0.03 A，每顆 0.015 A'],ans:0,right:'並聯後電壓沒變，所以總電流不變；兩顆平分，每顆是 0.03 A。'},
+  {q:'小夜燈需要 1.5 V。想讓它亮得更久，兩顆 1.5 V 電池要怎麼接？',opts:['並聯：電壓不變，兩顆分擔電流','串聯：電壓變成 3 V','並聯：電壓變成 3 V'],ans:0,right:'並聯時電壓仍是 1.5 V，電流由兩顆分擔，所以能用更久。'}]},
+ m4:{2:[
+  {q:'串聯電路中，流進電阻的電流是 0.2 A。從電阻流出來的電流是？',opts:['0.2 A','比 0.2 A 小','0 A'],ans:0,right:'串聯只有一條路，流進多少就流出多少。電阻消耗的是電能，不是電流。'},
+  {q:'10 Ω 和 30 Ω 串聯。流過 10 Ω 的電流是 0.1 A，流過 30 Ω 的電流是？',opts:['0.1 A','0.3 A','比 0.1 A 小'],ans:0,right:'串聯電路各處的電流都相同，和電阻大小無關。'}],
+  5:[
+  {q:'10 Ω 和 30 Ω 串聯，哪一個分到的電壓比較大？',opts:['30 Ω','10 Ω','一樣大'],ans:0,right:'串聯時電流相同。V = I × R，所以電阻大的 30 Ω 分到的電壓比較大。'},
+  {q:'甲、乙兩個電阻串聯，甲分到 4 V、乙分到 2 V。哪一個的電阻比較大？',opts:['甲','乙','一樣大'],ans:0,right:'串聯時電流相同，分到的電壓越大，表示電阻越大，所以是甲。'}]},
+ m5:{2:[
+  {q:'並聯電路的兩條支路，電流分別是 0.1 A 和 0.2 A。總電流是多少？',opts:['0.3 A','0.2 A','0.15 A'],ans:0,right:'總電流 = 各支路電流相加：0.1 + 0.2 = 0.3 A。'},
+  {q:'總電流 0.5 A 分成兩條支路，其中一條是 0.2 A。另一條是多少？',opts:['0.3 A','0.5 A','0.7 A'],ans:0,right:'兩條支路加起來是總電流：0.5 − 0.2 = 0.3 A。'}]},
+ m6:{1:[
+  {q:'另一台設備故障前是 3 V、0.30 A，現在是 3.02 V、0.10 A。哪個量真的改變了？',opts:['只有電流變小','只有電壓變大','電壓和電流都變小'],ans:0,right:'3 V 和 3.02 V 差不到 1%，是測量誤差；電流從 0.30 A 變成 0.10 A，才是真的變小。'},
+  {q:'另一台設備故障前是 6 V、0.30 A，現在是 3.01 V、0.15 A。和故障前比：',opts:['V 和 I 都變一半','V 幾乎沒變，I 變一半','V 變一半，I 幾乎沒變'],ans:0,right:'6 V 變成約 3 V、0.30 A 變成 0.15 A，兩個都剩一半。'}],
+  2:[
+  {q:'V 不變，電流卻變成原來的 2 倍。哪個量改變了？',opts:['電阻變小','電阻變大','電阻沒有改變'],ans:0,right:'V = I × R：V 不變、I 變大，R 一定變小了。'},
+  {q:'電壓一直是 6 V，電流從 0.30 A 變成 0.10 A。電阻變成原來的幾倍？',opts:['3 倍','1/3','不變'],ans:0,right:'原本 6 ÷ 0.30 = 20 Ω，現在 6 ÷ 0.10 = 60 Ω，變成 3 倍。'}],
+  3:[
+  {q:'一個電阻的大小沒變，電流卻從 0.40 A 變成 0.30 A。最可能的原因是？',opts:['兩端的電壓變小','兩端的電壓變大','電流被電阻用掉了'],ans:0,right:'I = V ÷ R：R 不變、I 變小，表示 V 變小了。'},
+  {q:'電阻不變，想讓電流變大，該怎麼做？',opts:['提高電壓','降低電壓','電壓保持不變'],ans:0,right:'電阻不變時，電流與電壓成正比，提高電壓，電流就變大。'}]},
+ m7:{3:[
+  {q:'兩條同材質、同長度的導線，甲比較細、乙比較粗。哪一條的電阻比較大？',opts:['甲（比較細）','乙（比較粗）','一樣大'],ans:0,right:'導線越細，截面積越小，電阻越大。'},
+  {q:'導線的長度和材質不變，截面積變成 3 倍，電阻變成？',opts:['1/3','3 倍','不變'],ans:0,right:'電阻與截面積成反比：截面積 3 倍，電阻變成 1/3。'}],
+  5:[
+  {q:'想知道「材質」會不會影響電阻，要選哪兩條線來比較？',opts:['長度和粗細相同，材質不同','長度、粗細、材質都不同','材質相同，長度不同'],ans:0,right:'只讓材質不同，其他條件都相同，才知道電阻的差別是材質造成的。'},
+  {q:'小明把導線同時變長又變粗，電阻剛好沒變。他能說「長度不影響電阻」嗎？',opts:['不能，他同時改了兩個條件','可以，因為電阻沒有變','可以，因為他有做實驗'],ans:0,right:'變長讓電阻變大、變粗讓電阻變小，兩個影響剛好抵消。一次只改一個條件才看得出來。'}],
+  6:[
+  {q:'同一條銅線，冷的時候和熱的時候，哪個電阻比較大？',opts:['熱的時候','冷的時候','一樣大'],ans:0,right:'銅是金屬，溫度越高，電阻越大。'},
+  {q:'燈泡越來越亮，量到的 V ÷ I 也越來越大。這代表？',opts:['燈絲變熱，電阻變大','燈絲變熱，電阻變小','燈絲的電阻沒有變'],ans:0,right:'V ÷ I 就是電阻。燈絲越熱，電阻越大。'}]}
+};
+/* work(q)：示範原題的算法；alt()：同概念、換數字的新題目 */
+const NUM_ALT={
+ m1:{3:{work:q=>`幾倍 = 後面的 I ÷ 前面的 I ≈ ${nf(q.ans)} 倍。`,
+   alt:()=>{const a=pick([0.05,0.1,0.15]),k=pick([2,3,4]);return {q:`換一個電阻：電壓從 1.5 V 變成 ${1.5*k} V（${k} 倍），電流從 ${iA(a)} 變成 ${iA(a*k)}。電流變成原來的幾倍？`,ans:k,tol:0.1,unit:'倍',work:`${iA(a*k)} ÷ ${iA(a)} = ${k} 倍。`,right:`對！${k} 倍。電壓變幾倍，電流就變幾倍。`};}},
+  4:{work:()=>{const g=m1Groups(),e=g[g.length-1];return e?`以 ${f2(e.V)} V 那一組為例：${f2(e.V)} ÷ ${e.I.toFixed(3)} ≈ ${f2(e.V/e.I)}。每一組都約等於 10。${P.unitMA?'電流要先換成 A。':''}`:'V ÷ I ≈ 10。';},
+   alt:()=>{const R=pick([15,20,30]);return {q:`換一個設備：3 V 時電流 ${iA(3/R)}，6 V 時電流 ${iA(6/R)}。V ÷ I 是多少？${P.unitMA?'（電流用 A 算）':''}`,ans:R,tol:R*0.02,unit:'',work:`3 ÷ ${fmtA(3/R)} = ${R}，6 ÷ ${fmtA(6/R)} = ${R}。`,right:`對，兩組都是 ${R}，這就是它的電阻。`};}},
+  6:{work:()=>`在橫軸找到 3 V，往上碰到虛線，再往左看縱軸，約 ${iA(0.3)}。`,
+   alt:()=>{const v=pick([2,4]);return {q:`再讀一次圖：電壓 ${v} V 時，電流大約多少？`,data:'graph',ans:v/10,tol:0.03,unit:'A',work:`在橫軸找到 ${v} V，往上碰到虛線，再往左看縱軸，約 ${iA(v/10)}。`,right:`對，約 ${iA(v/10)}。`};}}},
+ m2:{1:{work:()=>'每顆 1.5 V，要湊成 6 V：6 ÷ 1.5 = 4 顆。',
+   alt:()=>{const n=pick([2,3,5,6]);return {q:`另一台設備需要 ${1.5*n} V。要幾顆 1.5 V 電池串聯？`,ans:n,tol:0.01,unit:'顆',work:`${1.5*n} ÷ 1.5 = ${n} 顆。`,right:`對，${1.5*n} ÷ 1.5 = ${n} 顆。所以設備需要 6 V 時，要 6 ÷ 1.5 = 4 顆。接上去驗證！`};}}},
+ m4:{4:{work:q=>`把每個電阻的電壓加起來，約 ${f2(q.ans)} V，等於電源電壓。`,
+   alt:()=>{const a=pick([1,2,3]),b=pick([1.5,2.5,4]);return {q:`另一個串聯電路：兩個電阻的電壓分別是 ${a} V 和 ${b} V。電源的電壓是多少？`,ans:a+b,tol:0.05,unit:'V',work:`${a} + ${b} = ${a+b} V。`,right:`對，${a} + ${b} = ${a+b} V。串聯時，各電阻的電壓相加 = 總電壓。`};}}},
+ m6:{4:{work:()=>'V = I × R = 0.20 × 20 = 4 V。',
+   alt:()=>{const R=pick([10,30,50]),I=pick([0.1,0.2,0.3]),V=+(R*I).toFixed(2);return {q:`一台 ${R} Ω 的設備，電流是 ${iA(I)}。它兩端的電壓是多少？`,ans:V,tol:V*0.02,unit:'V',work:`V = I × R = ${I} × ${R} = ${V} V。`,right:`對，V = ${I} × ${R} = ${V} V。`};}}},
+ m7:{1:{work:q=>'長度 2 倍，V ÷ I 從約 10 變成約 20，20 ÷ 10 = 2 倍。',
+   alt:()=>{const k=pick([3,4,5]);return {q:`同一種鎳鉻線、粗細不變，長度從 20 cm 變成 ${20*k} cm。電阻變成幾倍？`,ans:k,tol:0.1,unit:'倍',work:`長度變成 ${20*k} ÷ 20 = ${k} 倍，電阻也變成 ${k} 倍。`,right:`對，長度 ${k} 倍，電阻也是 ${k} 倍。`};}},
+  4:{work:()=>'鎳鉻線的 V ÷ I 約 10，鐵線約 1，10 ÷ 1 = 10 倍。',
+   alt:()=>{const b=pick([2,4,5]),k=pick([3,5,6]);return {q:`長度和粗細都相同，甲線的電阻是 ${b*k} Ω、乙線是 ${b} Ω。甲線的電阻是乙線的幾倍？`,ans:k,tol:0.1,unit:'倍',work:`${b*k} ÷ ${b} = ${k} 倍。`,right:`對，${b*k} ÷ ${b} = ${k} 倍。材質不同，電阻也不同。`};}}}
+};
+/* 最後一題：work 是原題算法、tip 是不含數字的提示、why 是換數字後的算法 */
+const FINAL_HELP={
+ m1:{work:'I = V ÷ R = 6 ÷ 20 = 0.3 A。',tip:'求電流：I = V ÷ R。'},
+ m2:{work:'總電壓 = 1.5 × 3 = 4.5 V；I = V ÷ R = 4.5 ÷ 50 = 0.09 A。',tip:'先算電池串聯的總電壓，再用 I = V ÷ R。'},
+ m3:{work:'並聯電壓仍是 1.5 V，總電流 = 1.5 ÷ 30 = 0.05 A；兩顆平分：0.05 ÷ 2 = 0.025 A。',tip:'先用 I = V ÷ R 求總電流，再平分給每顆電池。'},
+ m4:{work:'R總 = 10 + 20 + 30 = 60 Ω；I = 6 ÷ 60 = 0.1 A。',tip:'先把電阻相加，再用 I = V ÷ R總。'},
+ m5:{work:'20 Ω 支路：3 ÷ 20 = 0.15 A；30 Ω 支路：3 ÷ 30 = 0.1 A；總電流 = 0.15 + 0.1 = 0.25 A。',tip:'每條支路的電壓都一樣：分別求電流，再相加。'},
+ m6:{work:'R = V ÷ I = 6 ÷ 0.15 = 40 Ω。',tip:'求電阻：R = V ÷ I。'},
+ m7:{work:'長度 3 倍，電阻 = 10 × 3 = 30 Ω；I = 3 ÷ 30 = 0.1 A。',tip:'先看長度、截面積各變成幾倍，求出新的電阻，再用 I = V ÷ R。'}
+};
+const trk=k=>S.tr[k]||(S.tr[k]={n:0,vals:[],round:0,work:null});
+function noteFirst(k,ok){const key=S.mission.id+':'+k;P.ft=P.ft||{};if(P.ft[key]===undefined){P.ft[key]=ok?1:0;saveP();}}
+const qCount=m=>m.objs.filter(o=>o.quiz).length+(m.q?1:0);
+function firstStat(id){const v=Object.entries(P.ft||{}).filter(([k])=>!id||k.startsWith(id+':')).map(x=>x[1]);return {ok:v.filter(x=>x===1).length,n:v.length};}
+/* 0～1：第一次就答對的比例，決定該區有多亮（沒有題目或舊紀錄沒資料時當作全亮） */
+function litRatio(m){const t=qCount(m),s=firstStat(m.id);return !t||!s.n?1:s.ok/t;}
+const plainWhy=t=>t.replace(/^(對！|對，|對。|推理成立：)/,'').replace(/接上去驗證！$/,'');
+const mA=(q,h)=>q.unit==='A'&&P.unitMA?h+`（${iA(q.ans)}）`:h;
+function workHTML(t,id){return `<div class="qwork"><b>${t.work.head}</b>${t.work.msg?`<p class="m">${t.work.msg}</p>`:''}<p>${t.work.why}</p></div><button class="btnGo" id="${id}">換一題，自己試試</button>`;}
+function shuffled(q){if(q.opts&&!q.perm){const a=q.opts.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}q.perm=a;}return q;}
+/* 步驟題：看完說明後換一題 */
+function nextQuiz(i){const k='o'+i,t=trk(k),m=S.mission,base=S.qz0[i];t.round++;t.n=0;t.vals=[];t.work=null;S.qzBad[k]=[];S.qfb=null;S.qzVal=null;let q;
+  if(base.opts){const pool=[...MC_ALT[m.id][i],base];q=pool[(t.round-1)%pool.length];}else q=NUM_ALT[m.id][i].alt();
+  S.qz[i]=shuffled({err:base.err,onRight:base.onRight,diag:null,...q,perm:null,isAlt:true});renderMission();}
+function showCard(){const c=askCard();if(c&&!WIDE())c.scrollIntoView({block:'nearest'});}
 const CITY=MISSIONS.filter(m=>!m.tutorial&&!m.side);
 /* 有測量誤差，電壓以 0.25V 為一級分組 */
 const vk=v=>(Math.round(v*4)/4).toFixed(2);
@@ -1068,7 +1171,7 @@ function ctx(){
   const load=S.comps.find(c=>c.device);
   const amC=S.comps.find(c=>c.type==='ammeter'),vmC=S.comps.find(c=>c.type==='voltmeter');
   const sb=S.sel&&S.sel.kind==='comp'?S.comps.find(c=>c.id===S.sel.id&&c.type==='battery'):null;
-  return {powered:S.powered,act,amI:am[0]||0,am,vmV,bats,activeBats:bats.filter(c=>g(c.id).Is>0.005).length,load,loadV:load?g(load.id).V:0,loadI:load?g(load.id).I:0,log:P.log,
+  return {powered:S.powered,act,amI:am[0]||0,am,vmV,bats,activeBats:bats.filter(c=>g(c.id).Is>0.005).length,load,loadV:load?g(load.id).V:0,loadI:load?g(load.id).I:0,log:mLog(),
     amD:amC?readA(amC,g(amC.id)):0,vmD:vmC?readV(vmC,g(vmC.id)):0,selBatI:sb&&S.powered?g(sb.id).I:0,g};}
 /* 兩個安培計是否被電阻隔開（一個在電阻前、一個在電阻後），且讀數相同 */
 function ammSplit(){if(!S.powered||!S.sol)return false;const am=S.comps.filter(c=>c.type==='ammeter'&&S.sol.c[c.id].read>0.01);if(am.length<2)return false;
@@ -1105,7 +1208,7 @@ function startMission(id,force){
     $('#pqPre').onclick=()=>takeTest('pre');$('#pqGo').onclick=()=>{P.preSkip=true;saveP();closeModal();startMission(id,true);};return;}
   const m=MISSIONS.find(x=>x.id===id);S.ctx='mission';S.mission=m;S.limits=m.limits;S.resValues=m.resValues;
   S.objDone=m.objs.map(()=>false);S.objHint={};S.qSolved=false;S.qHint=0;S.qWrong=0;S.resTip=false;S.note=null;S.predicted=null;S.showVals=!m.noVals;
-  S.quizOk={};S.qz={};S.gate={};S.qfb=null;S.qzVal=null;S.qzBad={};S.qLock=false;S.vSeen={};S.showDone=false;S.warnSer=false;S.extraDone=false;S.follow=null;S.ratio=false;S.trend=false;
+  S.quizOk={};S.qz={};S.qz0={};S.tr={};S.gate={};S.qfb=null;S.qzVal=null;S.qzBad={};S.qLock=false;S.vSeen={};S.showDone=false;S.warnSer=false;S.extraDone=false;S.follow=null;S.ratio=false;S.trend=false;S.keep=[];
   P.attempts[id]=(P.attempts[id]||0)+1;saveP();
   build(m.build());enterGame();Ohmi.reset();renderMission();update({quiet:true});renderData();
   predictModal(m);}
@@ -1114,25 +1217,26 @@ function predictModal(m){
   const head=`${ban?`<img class="hdr" src="${ban}" alt="">`:''}<div style="display:flex;gap:12px;align-items:center">${avatar(m.char,64)}<div><div class="num" style="color:var(--volt);font-size:13px">${m.level}</div><h2>${m.name}：${m.topic}</h2></div></div><p>${m.story}</p>`;
   if(!p){openModal(head+(m.intro||'')+`<div class="qbtns"><button class="btnGo" id="mGo">開始</button></div>`,false);$('#mGo').onclick=closeModal;return;}
   openModal(head+`<div class="qcard"><h3>先預測</h3><p>${p.q}</p><div class="choices">${p.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div></div>`,false);
-  $('#modal').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.predicted=i;const ok=i===p.ans;P.predictions.push({m:m.id,choice:p.opts[i],ok,type:p.type,t:Date.now()});if(!ok)addErr(p.type);saveP();closeModal();Ohmi.missionStart(m,p.opts[i]);});}
+  $('#modal').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.predicted=i;const ok=i===p.ans;P.predictions.push({m:m.id,choice:p.opts[i],ok,type:p.type,t:Date.now()});saveP();closeModal();Ohmi.missionStart(m,p.opts[i]);});}
 /* 任務欄內的問答（選擇題或數字題） */
 function quizCard(i){
   const m=S.mission,o=m.objs[i];
   if(o.need&&!(S.gate&&S.gate[i]))return `<div class="qcard qz gate"><p>${o.needT}</p></div>`;
-  if(!S.qz[i]){S.qz[i]=o.quiz(ctx());if(S.qz[i].onShow)S.qz[i].onShow();}
+  if(!S.qz[i]){S.qz[i]=S.qz0[i]=shuffled(o.quiz(ctx()));if(S.qz[i].onShow)S.qz[i].onShow();}
   const q=S.qz[i];
   const k='o'+i,f=S.qfb&&S.qfb.k===k?S.qfb:null,bad=(S.qzBad&&S.qzBad[k])||[],val=S.qzVal&&S.qzVal.k===k?String(S.qzVal.v).replace(/"/g,''):'';
-  return `<div class="qcard qz${f&&f.ok?' solved':''}"><p>${q.q}</p>${q.data?quizData(q.data):''}${q.opts?`<div class="choices">${q.opts.map((t,j)=>`<button data-qz="${j}" class="${f&&f.ok&&f.pick===j?'pickOk':bad.includes(j)?'pickNo':''}"${bad.includes(j)||(f&&f.ok)?' disabled':''}>${t}</button>`).join('')}</div>`
+  const tk=trk(k);if(tk.work)return `<div class="qcard qz"><p>${q.q}</p>${q.data?quizData(q.data):''}${workHTML(tk,'qzAgain')}</div>`;
+  return `<div class="qcard qz${f&&f.ok?' solved':''}">${q.isAlt?'<p class="altTag">同概念的新題目</p>':''}<p>${q.q}</p>${q.data?quizData(q.data):''}${q.opts?`<div class="choices">${q.perm.map(j=>[q.opts[j],j]).map(([t,j])=>`<button data-qz="${j}" class="${f&&f.ok&&f.pick===j?'pickOk':bad.includes(j)?'pickNo':''}"${bad.includes(j)||(f&&f.ok)?' disabled':''}>${t}</button>`).join('')}</div>`
     :`<div class="qrow"><input id="qzIn" inputmode="decimal" aria-label="你的答案" value="${val}"${f&&f.ok?' disabled':''}><span>${dispU(q.unit||'')}</span><button class="btnGo" id="qzGo"${f&&f.ok?' disabled':''}>送出</button></div>`}${fbHTML(k)}</div>`;}
 /* 同學用 20Ω 做的數據（含測量誤差，標示為同學） */
 const MATE=[{V:1.5,I:0.076,R:'同學'},{V:3.01,I:0.149,R:'同學'},{V:4.49,I:0.226,R:'同學'}];
-const CARD_HTML=`<div class="concept"><p>把電路想成<b>水管裡的水流</b>：</p><dl><dt style="color:#FFC53D">電壓 V（伏特）</dt><dd>推動電流的力量，像水壓。1 顆電池 1.5 V。用伏特計量，伏特計要<b>並聯</b>。</dd><dt style="color:#FF6F59">電流 I（安培 A）</dt><dd>每秒流過的電量，像水流大小。用安培計量，安培計要<b>串聯</b>。1 A = 1000 mA。</dd><dt style="color:#2EC4B6">電阻 R（歐姆 Ω）</dt><dd>阻礙電流的程度，像水管變窄的地方。</dd></dl></div>
+const CARD_HTML=`<div class="concept"><p>把電路想成<b>水管裡的水流</b>：</p><dl><dt style="color:#FFC53D">電壓 V（伏特）</dt><dd>驅使電流流動的原因，像水壓差。1 顆電池 1.5 V。用伏特計量，伏特計要<b>並聯</b>。</dd><dt style="color:#FF6F59">電流 I（安培 A）</dt><dd>每秒流過的電量，像水流大小。用安培計量，安培計要<b>串聯</b>。1 A = 1000 mA。</dd><dt style="color:#2EC4B6">電阻 R（歐姆 Ω）</dt><dd>阻礙電流的程度，像水管變窄的地方。</dd></dl></div>
 <div class="concept"><dl><dt>歐姆定律</dt><dd>溫度不變時，V = I × R（I = V ÷ R、R = V ÷ I）</dd><dt>串聯</dt><dd>接在同一條路上。電流處處相同；總電壓 = 各段電壓相加；R總 = R₁ + R₂</dd><dt>並聯</dt><dd>分成好幾條路（支路）。各支路電壓相同；總電流 = 各支路電流相加</dd><dt>電阻大小</dt><dd>導線越長、越細，電阻越大；材質不同，電阻不同；金屬越熱，電阻越大</dd></dl></div>`;
 function openCard(){openModal(`<h2>電路小卡</h2>${CARD_HTML}<div class="qbtns"><button class="btnGo" id="cardOk">回到電路</button></div>`);$('#cardOk').onclick=closeModal;P.cardOpen=(P.cardOpen||0)+1;saveP();}
 function quizData(kind){
-  const rows=P.log.filter(e=>e.m==='m1'&&e.R===10).slice(-5);if(!rows.length)return '';
-  if(kind==='m7'){const r7=P.log.filter(e=>e.m==='m7'&&e.smp);const seen={};const u=[];for(let i=r7.length-1;i>=0;i--){if(!seen[r7[i].smp]){seen[r7[i].smp]=1;u.unshift(r7[i]);}}
+  if(kind==='m7'){const r7=mLog().filter(e=>e.m==='m7'&&e.smp);const seen={};const u=[];for(let i=r7.length-1;i>=0;i--){if(!seen[r7[i].smp]){seen[r7[i].smp]=1;u.unshift(r7[i]);}}
     return `<div class="qdata"><table><thead><tr><th>材質</th><th>長 cm</th><th>截面 mm²</th><th class="hl">V ÷ I</th></tr></thead><tbody>${u.map(e=>{const [m,L,A]=e.smp.split('|');return `<tr><td>${m}</td><td>${L}</td><td>${A}</td><td class="hl">${f2(e.V/e.I)}</td></tr>`;}).join('')}</tbody></table></div>`;}
+  const rows=mLog().filter(e=>e.m==='m1'&&e.R===10).slice(-5);if(!rows.length)return '';
   if(kind==='ratio')return `<div class="qdata"><table><thead><tr><th>V (V)</th><th>I (${uI()})</th><th class="hl">V ÷ I</th></tr></thead><tbody>${rows.map((e,j)=>`<tr><td>${f2(e.V)}</td><td>${fIn(e.I)}</td><td class="hl">${j===0?f2(e.V/e.I):'？'}</td></tr>`).join('')}</tbody></table><p class="hintline" style="margin:6px 4px 0">第一列已算好：${f2(rows[0].V)} ÷ ${rows[0].I.toFixed(3)} = ${f2(rows[0].V/rows[0].I)}${P.unitMA?'（電流要先換成 A）':''}</p></div>`;
   if(kind==='graph')return `<div class="qdata">${graphSVG(rows,{trend:true,compact:true})}</div>`;
   if(kind==='cmp')return `<div class="qdata">${graphSVG([...rows,...MATE],{trend:true,compact:true})}</div>`;
@@ -1142,12 +1246,23 @@ function quizAnswer(i,val){
   const q=S.qz[i];let ok,v=val;
   if(q.opts)ok=val===q.ans;
   else{v=parseAns(val,q.unit);if(isNaN(v)){S.qfb={k:'o'+i,ok:false,t:String(val).trim()?'只要輸入一個數字就好。':'先寫一個數字，錯了也沒關係。'};renderMission();fbShake();return;}ok=near(v,q.ans,q.tol);}
-  S.qzVal=q.opts?null:{k:'o'+i,v:val};
-  if(ok){Sfx.play('correct');S.qLock=true;S.qfb={k:'o'+i,ok:true,t:q.right,pick:val};renderMission();
+  const k='o'+i,t=trk(k);
+  if(!q.opts&&!ok&&t.vals.some(x=>near(x,v,1e-9))){S.qfb={k,ok:false,t:'這個答案剛才試過了，換個想法再算算看。'};S.qzVal={k,v:val};renderMission();fbShake();return;}
+  noteFirst(k,ok);
+  S.qzVal=q.opts?null:{k,v:val};
+  if(ok){Sfx.play('correct');S.qLock=true;S.qfb={k,ok:true,t:q.right,pick:val};renderMission();
     setTimeout(()=>{S.qLock=false;S.qfb=null;S.qzVal=null;S.quizOk[i]=true;note(q.right,'ok');if(q.onRight)q.onRight();evaluate();renderMission();},QA_FAST?0:1100);return;}
-  if(q.err)addErr(q.err);
-  if(q.opts){S.qzBad=S.qzBad||{};(S.qzBad['o'+i]=S.qzBad['o'+i]||[]).push(val);}
-  Sfx.play('wrong');S.qfb={k:'o'+i,ok:false,t:(q.diag&&q.diag(v))||'再想想看。可以按下方「這一步的提示」。'};renderMission();fbShake();}
+  if(q.err)addErr(q.err);Sfx.play('wrong');
+  const d=(q.diag&&q.diag(v))||'';let msg=d;
+  if(q.opts){const bad=S.qzBad[k]=S.qzBad[k]||[];bad.push(val);
+    if(q.opts.length-bad.length<=1)t.work={head:'先看原因',msg:d,why:plainWhy(q.right)};
+    else msg=d||'再想想看。可以按下方「這一步的提示」。';}
+  else{t.n++;t.vals.push(v);
+    if(t.n>=3)t.work={head:'一起看算法',msg:d,why:mA(q,q.work||NUM_ALT[S.mission.id][i].work(q))};
+    else if(t.n===2){const hs=S.mission.objs[i].hint,n=S.objHint[i]||0;const h=q.isAlt?'照剛才示範的算法，換成這題的數字。':hs[Math.min(n,hs.length-1)];if(!q.isAlt)S.objHint[i]=n+1;msg=`${d?d+'<br>':''}提示：${h}`;}
+    else msg=d||'再檢查一次：題目給了哪些數字？要求的是什麼？';}
+  if(t.work){S.qfb=null;S.qzVal=null;renderMission();showCard();return;}
+  S.qfb={k,ok:false,t:msg};renderMission();fbShake();}
 /* 答題結果直接顯示在題目卡裡（答對：綠色「答對了」；答錯：卡片搖一下＋紅色說明，保留剛才輸入的數字） */
 const QA_FAST=/[?&]qa=1/.test(location.search);
 function fbHTML(k){const f=S.qfb;if(!f||f.k!==k)return '';return `<div class="qfb ${f.ok?'ok':'no'}" role="status"><b>${f.ok?'答對了':'還不對'}</b><span>${f.t}</span></div>`;}
@@ -1186,7 +1301,8 @@ function renderMission(){
   if(m.extra&&S.objDone[0])h+=`<p class="note ${S.extraDone?'ok':''}" style="border-style:dashed">${S.extraDone?'已完成':''}${S.extraDone?'：':''}${m.extra.t}</p>`;
   if(!S.qSolved&&!(WIDE()&&cur>=0)&&!(S.qfb&&(S.qfb.k==='o'+cur||(cur<0&&S.qfb.k==='final'))))h+=noteHTML();
   if(allOk&&!S.qSolved&&m.q){
-    if(S.follow){h+=`<div class="qcard"><h3>換個數字再算一次</h3><p>${S.follow.q}</p><p class="hintline">這題沒有提示，自己算算看。</p><div class="qrow"><input id="qIn" inputmode="decimal" aria-label="你的答案" value="${S.qzVal&&S.qzVal.k==='final'?String(S.qzVal.v).replace(/"/g,''):''}"><span>${dispU(S.follow.unit)}</span><button class="btnGo" id="qGo">送出</button></div>${fbHTML('final')}</div>`;}
+    if(trk('final').work)h+=`<div class="qcard"><h3>${S.follow?'換個數字再算一次':'最後一題'}</h3><p>${(S.follow||m.q).q}</p>${workHTML(trk('final'),'fAgain')}</div>`;
+    else if(S.follow){h+=`<div class="qcard"><h3>換個數字再算一次</h3><p>${S.follow.q}</p><p class="hintline">用剛才的方法，自己算算看。</p><div class="qrow"><input id="qIn" inputmode="decimal" aria-label="你的答案" value="${S.qzVal&&S.qzVal.k==='final'?String(S.qzVal.v).replace(/"/g,''):''}"><span>${dispU(S.follow.unit)}</span><button class="btnGo" id="qGo">送出</button></div>${fbHTML('final')}</div>`;}
     else h+=`<div class="qcard"><h3>最後一題</h3><p>${m.q.q}</p>${m.q.lock!==false?'<p class="hintline">儀表先隱藏：自己算，答對後再用電路驗證。</p>':''}<div class="qrow"><input id="qIn" inputmode="decimal" aria-label="你的答案" value="${S.qzVal&&S.qzVal.k==='final'?String(S.qzVal.v).replace(/"/g,''):''}"><span>${dispU(m.q.unit)}</span><button class="btnGo" id="qGo">送出</button></div>${fbHTML('final')}
    <div class="qbtns"><button class="small" id="qHint">提示（${S.qHint}/4）</button></div></div>`;}
   if(S.qSolved){const nx=MISSIONS[MISSIONS.indexOf(m)+1];
@@ -1195,22 +1311,25 @@ function renderMission(){
   el.innerHTML=h;
   if($('#cardBtn'))$('#cardBtn').onclick=openCard;
   if($('#stepHint'))$('#stepHint').onclick=()=>{Sfx.play('hint');const hs=m.objs[cur].hint;const n=S.objHint[cur]||0;S.objHint[cur]=n+1;P.hints++;P.hintsBy[m.id]=(P.hintsBy[m.id]||0)+1;saveP();note('提示：'+hs[Math.min(n,hs.length-1)]+(n+1<hs.length?'（再按一次看下一個提示）':''),'hint');renderMission();};
-  {const c=el.querySelector('.objs li.cur');if(c&&WIDE()){el.scrollTop=0;let last=c;while(last.nextElementSibling&&last.nextElementSibling.tagName!=='LI')last=last.nextElementSibling;
+  askUpdate();
+  /* 每次重畫都把目前的步驟（含題目卡、送出鈕）捲到看得見的位置；最後一題的卡片在清單外，要另外找 */
+  {const fin=el.querySelector('#qIn,#fAgain'),c=fin?fin.closest('.qcard'):el.querySelector('.objs li.cur');if(c&&WIDE()){el.scrollTop=0;let last=c;if(!fin)while(last.nextElementSibling&&last.nextElementSibling.tagName!=='LI')last=last.nextElementSibling;
    const top=el.getBoundingClientRect().top,ft=el.querySelector('.mfoot');const room=el.clientHeight-(ft?ft.offsetHeight:0)-12;
    const need=last.getBoundingClientRect().bottom-top;if(need>room)el.scrollTop=Math.min(need-room,c.getBoundingClientRect().top-top-8);}}
   if($('#doneTog'))$('#doneTog').onclick=()=>{S.showDone=!S.showDone;renderMission();};
   {const sp=el.querySelector('.story p');if(sp)sp.onclick=()=>sp.classList.toggle('open');}
   el.querySelectorAll('[data-qz]').forEach(b=>b.onclick=()=>quizAnswer(cur,+b.dataset.qz));
+  if($('#qzAgain'))$('#qzAgain').onclick=()=>{nextQuiz(cur);showCard();};
+  if($('#fAgain'))$('#fAgain').onclick=()=>{const t=trk('final');t.work=null;t.n=0;t.vals=[];S.qfb=null;S.qzVal=null;S.follow=m.q.variant();renderMission();showCard();};
   if($('#qzGo')){const go=()=>quizAnswer(cur,$('#qzIn').value);$('#qzGo').onclick=go;$('#qzIn').onkeydown=e=>{if(e.key==='Enter')go();};}
   if($('#qGo')){const go=()=>submitAnswer($('#qIn').value);$('#qGo').onclick=go;$('#qIn').onkeydown=e=>{if(e.key==='Enter')go();};}
   if($('#qHint'))$('#qHint').onclick=()=>giveHint(false);
   if($('#qNext'))$('#qNext').onclick=()=>{const nx=MISSIONS[MISSIONS.indexOf(m)+1];startMission(nx.id);};
-  if($('#qMap'))$('#qMap').onclick=()=>showScreen('map');
-  askUpdate();}
+  if($('#qMap'))$('#qMap').onclick=()=>showScreen('map');}
 /* 答題提醒：新題目出現時的進場動畫、看不到題目時的浮動提示、閒置或一直操作電路時的提醒 */
 const Ask={key:null,touched:null,taps:0,lastNudge:0,idle:null,idleN:0};
 function askCard(){const el=$('#pMission');if(!el||S.ctx!=='mission'||S.qSolved||S.qLock)return null;
-  const qi=el.querySelector('#qIn');if(qi)return qi.closest('.qcard');return el.querySelector('.qcard.qz:not(.gate)');}
+  const qi=el.querySelector('#qIn,#fAgain');if(qi)return qi.closest('.qcard');return el.querySelector('.qcard.qz:not(.gate)');}
 function askKey(){const m=S.mission;if(!m||S.ctx!=='mission'||S.qSolved)return null;const cur=S.objDone.indexOf(false);
   if(cur>=0)return m.objs[cur].quiz&&!(m.objs[cur].need&&!(S.gate&&S.gate[cur]))?m.id+':o'+cur:null;return m.q?m.id+':'+(S.follow?'f':'q'):null;}
 function askVisible(c){const r=c.getBoundingClientRect(),p=$('#pMission').getBoundingClientRect();const hd=document.querySelector('header.top');const hb=hd&&getComputedStyle(hd).position!=='static'?hd.getBoundingClientRect().bottom:0;const top=Math.max(0,hb,p.top),bot=Math.min(innerHeight,p.bottom);const vis=Math.min(r.bottom,bot)-Math.max(r.top,top);return vis>Math.min(120,r.height*0.6);}
@@ -1223,10 +1342,9 @@ function askNudge(){const c=askCard();if(!c)return;Ask.lastNudge=Date.now();if(a
 function askUpdate(){const k=askKey(),c=askCard();clearTimeout(Ask.idle);
   if(!k||!c){Ask.key=k;askPillCheck();return;}
   const isNew=k!==Ask.key;c.classList.add('ask');if(Ask.touched===k)c.classList.add('touched');
-  if(!c.querySelector('.askTag')){const t=document.createElement('div');t.className='askTag';t.textContent=c.querySelector('#qIn,#qzIn')?'輪到你回答：輸入數字後按「送出」':'輪到你回答：選一個答案';c.prepend(t);}
+  if(!c.querySelector('.askTag')){const t=document.createElement('div');t.className='askTag';t.textContent=c.querySelector('.qwork')?'看懂以後，換一題試試':c.querySelector('#qIn,#qzIn')?'輪到你回答：輸入數字後按「送出」':'輪到你回答：選一個答案';c.prepend(t);}
   c.addEventListener('pointerdown',()=>{Ask.touched=k;c.classList.add('touched');$('#askPill')&&($('#askPill').hidden=true);},{once:true});
   if(isNew){Ask.key=k;Ask.taps=0;Ask.idleN=0;c.classList.add('askIn');
-    if(WIDE())c.scrollIntoView({block:'nearest'});
     setTimeout(()=>askPillCheck(true),750);}
   else askPillCheck();
   const idle=()=>{if(askKey()!==k||Ask.idleN>=3)return;Ask.idleN++;askNudge();Ask.idle=setTimeout(idle,20000);};
@@ -1248,15 +1366,17 @@ function submitAnswer(raw){
   S.qzVal={k:'final',v:raw};
   if(isNaN(v)){S.qfb={k:'final',ok:false,t:String(raw).trim()?'只要輸入一個數字就好，例如 0.5。':'先寫一個數字，錯了也沒關係。'};renderMission();fbShake();return;}
   Ohmi.user(`我的答案：${String(raw).trim()} ${/[a-z安毫Ω伏]/i.test(String(raw))?'':dispU(unit)}`);
-  if(fq){
-    if(near(v,fq.ans,fq.tol)){S.follow=null;solvedMission(m);return;}
-    S.qWrong++;addErr(m.q.type);Sfx.play('wrong');S.qzVal=null;S.qfb={k:'final',ok:false,t:`還差一點，答案約是 ${fq.unit==='A'?fI(fq.ans):fmtA(fq.ans)+' '+fq.unit}。換一題再試一次。`};S.follow=m.q.variant();renderMission();fbShake();return;}
-  if(near(v,m.q.ans,m.q.tol)){
-    if(S.qHint>=4&&m.q.variant){S.follow=m.q.variant();note('答對了！因為看過完整提示，換個數字再算一次（這次沒有提示）。','hint');renderMission();return;}
+  const tq=fq||m.q,t=trk('final'),fh=FINAL_HELP[m.id];
+  if(near(v,tq.ans,tq.tol)){noteFirst('final',true);S.qfb=null;S.qzVal=null;
+    if(fq){S.follow=null;solvedMission(m);return;}
+    if(S.qHint>=4&&m.q.variant){t.n=0;t.vals=[];S.follow=m.q.variant();note('答對了！因為看過完整提示，換個數字自己再算一次。','hint');renderMission();return;}
     solvedMission(m);return;}
-  S.qWrong++;addErr(m.q.type);
-  const d=m.q.diag(v);
-  const wm=d||'還差一點。已知哪兩個量？求哪一個？';Sfx.play('wrong');Ohmi.say(wm);S.qfb={k:'final',ok:false,t:wm};renderMission();fbShake();}
+  if(t.vals.some(x=>near(x,v,1e-9))){S.qfb={k:'final',ok:false,t:'這個答案剛才試過了，換個想法再算算看。'};renderMission();fbShake();return;}
+  noteFirst('final',false);S.qWrong++;addErr(m.q.type);t.n++;t.vals.push(v);Sfx.play('wrong');
+  const d=fq?'':m.q.diag(v)||'';let wm=d||(fq?'再檢查一次：每個數字都用這一題的嗎？':'還差一點。已知哪兩個量？求哪一個？');
+  if(t.n===2)wm=(d?d+'<br>':'')+'提示：'+fh.tip;
+  if(t.n>=3){t.work={head:'一起看算法',msg:d,why:mA(tq,fq?fq.why:fh.work)};S.qfb=null;S.qzVal=null;Ohmi.say(t.work.why);renderMission();showCard();return;}
+  Ohmi.say(wm);S.qfb={k:'final',ok:false,t:wm};renderMission();fbShake();}
 function solvedMission(m){
   S.qSolved=true;note(null);if(m.q.verify==='unlock'){S.resValues=RVALS;}completeMission(m);
   if(m.q.verify){const vm={board:'儀表恢復了！接出這個電路，驗證你算的答案。',unlock:'電阻可以換成 30Ω 了！接出這個電路，驗證你算的答案。',lab:'想驗證？到「自由實驗室」接出這個電路看看。'}[m.q.verify];Ohmi.say(vm);note(vm,'ok');renderMission();}
@@ -1267,7 +1387,7 @@ function completeMission(m){
   got.push(...checkMasterBadges());saveP();
   Ohmi.missionDone(m);renderMission();updateProgress();
   const all=CITY.every(x=>P.done[x.id]);
-  celebrate(null,m.tutorial?'新手教學完成！':`${m.name} 恢復供電！`,m.win,got,all&&first&&!m.tutorial);}
+  celebrate(null,m.tutorial?'新手教學完成！':`${m.name} 恢復供電！`,m.win,got,all&&first&&!m.tutorial,m);}
 function checkMasterBadges(){const got=[];const add=b=>{if(!P.badges.includes(b)){P.badges.push(b);got.push(b);}};
   if(P.chall.solved>=3)add('電阻獵人');if(CITY.every(x=>P.done[x.id])&&P.chall.solved>=1)add('電力大師');return got;}
 
@@ -1407,7 +1527,7 @@ const Ohmi={
     if(!type||(P.errors[type]||0)<2||this.offered[type])return;this.offered[type]=true;
     const map={series_R:['series','1 個電阻 vs 2 個串聯'],parallel_R:['parallel','1 個電阻 vs 2 個並聯'],battery_series:['basic','1 顆電池 vs 2 顆串聯'],battery_parallel:['batpar','1 顆電池 vs 2 顆並聯'],VIR:['basic','固定 R，改電池數']};
     const [tpl,txt]=map[type]||map.VIR;
-    this.say(`小實驗：${txt}`,{buttons:[{t:'開始',go:()=>startLab(tpl)},{t:'稍後',go:()=>{}}]});},
+    this.say(`小實驗：${txt}`,{buttons:[{t:'開始',go:()=>leaveCheck('離開這一關，去做小實驗？',()=>startLab(tpl))},{t:'稍後',go:()=>{}}]});},
   missionStart(m,choice){this.say(`你的預測：「${choice}」。用實驗檢驗吧！`);},
   missionDone(m){setMood('happy');const p=m.predict,mine=P.predictions.filter(x=>x.m===m.id).pop();
     if(mine){if(mine.ok)this.say(`預測「${mine.choice}」被實驗證實！`);
@@ -1439,7 +1559,7 @@ const Ohmi={
     let bv=null;for(const [V,arr] of Object.entries(byV)){const u=uniq(arr.filter(e=>e.R!==null),e=>e.R).sort((a,b)=>a.R-b.R);if(u.length>=3&&(!bv||u.length>bv.u.length))bv={V:+V,u};}
     if(bv)return this.daR(bv);
     const Rs=[...new Set(P.log.filter(e=>e.R!==null).map(e=>e.R))];
-    this.say(`數據還不夠。固定 R，改 3 次電池數，每次記錄。`,{buttons:[{t:'載入範本',go:()=>startLab('basic')},{t:'我自己來',go:()=>this.say('好！每次都按「記錄」。')}]});},
+    this.say(`數據還不夠。固定 R，改 3 次電池數，每次記錄。`,{buttons:[{t:'載入範本',go:()=>leaveCheck('離開這一關，載入範本？',()=>startLab('basic'))},{t:'我自己來',go:()=>this.say('好！每次都按「記錄」。')}]});},
   daV(g){
     const u=g.u,a=u[0],b=u[1];
     this.say(`<b>① 觀察</b>：R = ${g.R}Ω 有 ${u.length} 組，V 從 ${f2(u[0].V)} 到 ${f2(u[u.length-1].V)}V。`,{buttons:[{t:'繼續',go:()=>step2()}]});
@@ -1529,7 +1649,7 @@ function toggleUnit(){P.unitMA=!P.unitMA;saveP();syncUnit();renderBoard();render
 document.querySelectorAll('.unitBtn').forEach(b=>b.onclick=toggleUnit);syncUnit();
 $('#btnRatio').onclick=()=>{if(noRatio()){toast('這一關要你自己算，V ÷ I 欄先關閉。');return;}S.ratio=!S.ratio;renderData();};
 $('#btnTrend').onclick=()=>{S.trend=!S.trend;renderData();};
-$('#btnClear').onclick=()=>{openModal(`<h2>清除所有實驗數據？</h2><p>數據表與圖表會清空（任務進度不受影響）。</p><div class="qbtns"><button class="btnGo" id="cY">清除</button><button id="cN">取消</button></div>`);$('#cY').onclick=()=>{P.log=[];saveP();renderData();closeModal();};$('#cN').onclick=closeModal;};
+$('#btnClear').onclick=()=>{openModal(`<h2>清除所有實驗數據？</h2><p>數據表與圖表會清空（任務進度不受影響）。</p><div class="qbtns"><button class="btnGo" id="cY">清除</button><button id="cN">取消</button></div>`);$('#cY').onclick=()=>{if(S.ctx==='mission'&&S.mission&&!S.qSolved)S.keep=mLog().filter(e=>e.m===S.mission.id);P.log=[];saveP();renderData();closeModal();};$('#cN').onclick=closeModal;};
 $('#hFix').onchange=()=>{$('#hVar').textContent=$('#hFix').value==='R'?'電壓 V':'電阻 R';};
 $('#btnHypo').onclick=()=>{setSteps(1);Ohmi.hypothesis($('#hFix').value,$('#hOut').value);};
 
@@ -1552,9 +1672,9 @@ const DIST={m1:{x:20,b:[[0,50,70],[56,60,95],[122,40,60]],lx:100},m2:{x:190,b:[[
 function renderMap(){
   const n=CITY.filter(m=>P.done[m.id]).length,all=n===CITY.length;
   const Z={m1:[0,155,'住宅區'],m2:[155,308,'醫療中心'],m5:[440,586,'商業區'],m4:[586,744,'工廠'],m6:[744,900,'研究中心'],m7:[308,440,'電阻工坊']};
-  const litRects=[];
-  for(const [id,[x0,x1]] of Object.entries(Z))if(P.done[id])litRects.push(`<rect x="${x0-4}" y="40" width="${x1-x0+8}" height="287" fill="url(#fadeV)" filter="url(#soft)"/>`);
-  if(P.done.m3)litRects.push('<rect x="-10" y="322" width="920" height="64" fill="#fff" filter="url(#soft)"/>');
+  const litRects=[],litOp=id=>(0.62+0.38*litRatio(MISSIONS.find(m=>m.id===id))).toFixed(2);
+  for(const [id,[x0,x1]] of Object.entries(Z))if(P.done[id])litRects.push(`<rect x="${x0-4}" y="40" width="${x1-x0+8}" height="287" fill="url(#fadeV)" opacity="${litOp(id)}" filter="url(#soft)"/>`);
+  if(P.done.m3)litRects.push('<rect x="-10" y="322" width="920" height="64" fill="#fff" opacity="'+litOp('m3')+'" filter="url(#soft)"/>');
   if(all)litRects.push('<rect x="-20" y="-20" width="940" height="490" fill="#fff"/>');
   let h=`<defs><filter id="night" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.45"/><feComponentTransfer><feFuncR type="table" tableValues="0 0.17 0.21 0.23"/><feFuncG type="table" tableValues="0 0.19 0.24 0.26"/><feFuncB type="table" tableValues="0 0.34 0.42 0.45"/></feComponentTransfer></filter>
   <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter><filter id="glow"><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="fadeV" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="170"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
@@ -1570,10 +1690,10 @@ function renderMap(){
   $('#citySvg').querySelectorAll('.dist').forEach(g=>{g.onclick=()=>startMission(g.dataset.m);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')startMission(g.dataset.m);};});
   $('#heroH').textContent=all?'POWER RESTORED!':n?`已恢復 ${n} 個區域`:'歐姆都市大停電';
   $('#heroP').textContent=all?'整座城市重新亮起':'POWER CITY — OHM MISSION';
-  $('#missionGrid').innerHTML=MISSIONS.map(m=>`<button class="mcard pic ${P.done[m.id]?'done':''}" data-m="${m.id}">${IMG['b_'+m.id]?`<img class="th" src="${IMG['b_'+m.id]}" alt="">`:`<span class="th ph">${m.name}</span>`}<span><span class="lv">${m.level}</span><b>${m.name}</b><span class="tp">${m.topic}</span>${P.done[m.id]?'<span class="st">已完成</span>':''}</span></button>`).join('');
+  $('#missionGrid').innerHTML=MISSIONS.map(m=>`<button class="mcard pic ${P.done[m.id]?'done':''}" data-m="${m.id}">${IMG['b_'+m.id]?`<img class="th" src="${IMG['b_'+m.id]}" alt="">`:`<span class="th ph">${m.name}</span>`}<span><span class="lv">${m.level}</span><b>${m.name}</b><span class="tp">${m.topic}</span>${P.done[m.id]?`<span class="st">已完成${qCount(m)&&firstStat(m.id).n?`・第一次就答對 ${firstStat(m.id).ok} / ${qCount(m)} 題`:''}</span>`:''}</span></button>`).join('');
   $('#missionGrid').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>startMission(b.dataset.m));
   const tst=k=>P[k]?`已完成：答對 ${P[k].score}/${TEST[k].length}`:'';
-  const modes=[['pre','mode_test','課前・必做','前測',tst('pre')||'開始遊戲前先做，5 題'],['chall','mode_challenge','必修・至少 1 題','小探挑戰',P.chall.solved?`已完成 ${P.chall.solved} 題`:'自己設計電路做出指定電流'],['review','mode_review','課後・必做','綜合複習',P.review?`最高 ${P.review.best} / 7，可以換數字再練`:'全部關卡完成後做，7 題混合練習'],['post','mode_test','課後・必做','後測',tst('post')||'全部關卡完成後再做，5 題'],['lab','mode_lab','選修','自由實驗室','含燈泡實驗'],['data','mode_data','選修','數據實驗室','記錄數據、畫電壓與電流關係圖'],['exit','','課後','出場券',P.exit.length?'已填寫，可以再寫一次':'寫下今天學到什麼'],['export','','給老師','繳交紀錄','產生學習碼交給老師']];
+  const modes=[['pre','mode_test','課前・必做','前測',tst('pre')||'開始遊戲前先做，5 題'],['chall','mode_challenge','必修・至少 1 題','小探挑戰',P.chall.solved?`已完成 ${P.chall.solved} 題`:'自己設計電路做出指定電流'],['review','mode_review','課後・必做','綜合複習',P.review?`最高 ${P.review.best} / 7，可以換數字再練`:'全部關卡完成後做，7 題混合練習'],['post','mode_test','課後・必做','後測',tst('post')||'全部關卡完成後再做，5 題'],['lab','mode_lab','選修','自由實驗室','含燈泡實驗'],['data','mode_data','選修','數據實驗室','記錄數據、畫電壓與電流關係圖'],['exit','','課後','出場券',P.exit.length?'已填寫，可以再寫一次':'寫下今天學到什麼'],['export','','給老師','學習成果','輸入座號姓名，截圖交給老師']];
   $('#modeGrid').innerHTML=modes.map(([k,i,l,t,d])=>`<button class="mcard ${i?'pic':'slim'}" data-k="${k}">${i?`<img class="th" src="${IMG[i]||IMG.mode_test}" alt="">`:''}<span><span class="lv">${l}</span><b>${t}</b>${d?`<span class="tp">${d}</span>`:''}</span></button>`).join('');
   $('#modeGrid').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='lab')startLab();else if(k==='data'){startLab('basic');S.labData=true;renderMission();setTimeout(()=>$('#pData').scrollIntoView({behavior:'smooth'}),100);}else if(k==='chall')startChallenge();else if(k==='exit')exitTicket();else if(k==='pre'||k==='post')takeTest(k);else if(k==='review')takeReview();else studentExport();});
   $('#badgeRow').innerHTML=BADGES.map(b=>badgeCard(b,P.badges.includes(b))).join('');
@@ -1582,14 +1702,14 @@ function renderMap(){
   updateProgress();renderNext();}
 /* 依進度算出「下一步」 */
 function nextStep(){
-  if(!P.pre)return {t:'前測',d:'開始遊戲前先做 5 題，看看你已經會什麼（約 3 分鐘）。',go:()=>takeTest('pre')};
+  if(!P.pre&&!P.preSkip)return {t:'前測',d:'開始遊戲前先做 5 題，看看你已經會什麼（約 3 分鐘）。',go:()=>takeTest('pre')};
   const m=MISSIONS.find(x=>!P.done[x.id]);
   if(m)return {t:`${m.level}　${m.name}`,d:m.topic,go:()=>startMission(m.id)};
   if(!P.chall.solved)return {t:'小探挑戰',d:'自己設計電路，做出指定的電流（至少 1 題）。',go:startChallenge};
   if(!P.review)return {t:'綜合複習',d:'7 題混合練習，每次數字都不一樣。',go:takeReview};
-  if(!P.post)return {t:'後測',d:'和前測比比看，你進步了多少（5 題）。',go:()=>takeTest('post')};
+  if(!P.post)return {t:'後測',d:P.pre?'和前測比比看，你進步了多少（5 題）。':'看看你學到多少（5 題）。',go:()=>takeTest('post')};
   if(!P.exit.length)return {t:'出場券',d:'寫下今天學到什麼。',go:exitTicket};
-  return {t:'繳交紀錄',d:'輸入座號姓名，把學習碼交給老師。',go:studentExport,last:true};}
+  return {t:'學習成果',d:'輸入座號姓名，截圖交給老師。',go:studentExport,last:true};}
 function renderNext(){const n=nextStep(),el=$('#nextBar');if(!el)return;
   el.innerHTML=`<div><span class="lv">${n.last?'全部完成！最後一步':'下一步'}</span><b>${n.t}</b><span>${n.d}</span></div><button class="btnGo" id="nextGo">開始</button>`;
   $('#nextGo').onclick=n.go;}
@@ -1600,19 +1720,33 @@ function openModal(html,closable=true){const m=$('#modal');if(performance.now()-
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden&&$('#mX'))closeModal();});
 function closeModal(){$('#modal').hidden=true;$('#modal').innerHTML='';setTimeout(()=>askPillCheck(true),300);}
 function fireworks(n=36){const cols=['#FFC53D','#FF6F59','#2EC4B6','#7AD7FF','#4BE08A'];for(let k=0;k<3;k++){const cx=innerWidth*(0.25+0.25*k),cy=innerHeight*(0.3+0.1*(k%2));for(let i=0;i<n/3;i++){const s=document.createElement('span');s.className='fw';const a=Math.random()*Math.PI*2,r=80+Math.random()*120;s.style.cssText=`left:${cx}px;top:${cy}px;background:${cols[i%5]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;animation-delay:${k*0.25}s`;document.body.appendChild(s);setTimeout(()=>s.remove(),2000);}}}
-function celebrate(icon,title,text,badges,final){
+/* 該區從停電到亮起：同一個取景框，下層是停電的地圖、上層是亮燈的城市 */
+const DIST_VIEW={m1:[0,178],m2:[82,178],m7:[224,120],m5:[363,178],m4:[515,178],m6:[600,178],m3:[40,240]};
+function distScene(m){const v=DIST_VIEW[m.id];if(!v)return '';
+  return `<svg class="dscene" viewBox="${v[0]} ${v[1]} 300 150" preserveAspectRatio="xMidYMid slice" style="--lit:${(0.62+0.38*litRatio(m)).toFixed(2)}" role="img" aria-label="${m.name}重新亮起"><image class="off" href="${IMG.map}" width="900" height="450" preserveAspectRatio="none"/><image class="on" href="${IMG.city_lit}" width="900" height="450" preserveAspectRatio="none"/></svg>`;}
+function resultRows(m){if(!m)return '';let h='';const p=m.predict;
+  if(p&&S.predicted!=null){const mine=p.opts[S.predicted],ok=S.predicted===p.ans;
+    h+=`<div class="prow"><b>你的預測</b><p>${p.q}</p><p>${ok?`你猜「${mine}」，<em>猜對了！</em>`:`你原本猜「${mine}」，結果是<em>「${p.opts[p.ans]}」</em>。`}</p></div>`;}
+  const t=qCount(m),s=firstStat(m.id);
+  if(t&&s.n)h+=`<div class="frow"><span>第一次就答對</span><span class="lamps">${Array.from({length:t},(_,i)=>`<i class="${i<s.ok?'on':''}" style="animation-delay:${0.9+i*0.12}s"></i>`).join('')}</span><span class="num">${s.ok} / ${t} 題</span></div>`;
+  return h;}
+function celebrate(icon,title,text,badges,final,m){
+  /* 關卡還沒完成（例如第 1 關中途發現歐姆定律）：只給「繼續任務」，避免誤按離開 */
+  const mid=missionBusy();
   const d=document.createElement('div');d.className='celebrate';
-  d.innerHTML=`<div class="cbox"><img class="cimg ${final?'wide':''}" src="${final?IMG.city_lit:IMG.celebrate}" alt="">${final?'<div class="pr">POWER RESTORED!</div>':''}<h2>${final?'整座歐姆都市重新亮起！':title}</h2><p>${text}</p>${badges&&badges.length?`<p class="hintline" style="margin:10px 0 0">獲得新徽章</p><div class="bwall cel">${badges.map(b=>badgeCard(b,true,true)).join('')}</div>`:''}<div class="qbtns" style="justify-content:center"><button class="btnGo" id="cbMap">回地圖</button><button id="cbStay">繼續實驗</button></div></div>`;
+  d.innerHTML=`<div class="cbox">${(!final&&m&&distScene(m))||`<img class="cimg wide" src="${final?IMG.city_lit:IMG.celebrate}" alt="">`}${final?'<div class="pr">POWER RESTORED!</div>':''}<h2>${final?'整座歐姆都市重新亮起！':title}</h2><p>${text}</p>${resultRows(m)}${badges&&badges.length?`<p class="hintline" style="margin:10px 0 0">獲得新徽章</p><div class="bwall cel">${badges.map(b=>badgeCard(b,true,true)).join('')}</div>`:''}<div class="qbtns" style="justify-content:center">${mid?'<button class="btnGo" id="cbStay">繼續任務</button>':'<button class="btnGo" id="cbMap">回地圖</button><button id="cbStay">繼續實驗</button>'}</div></div>`;
   document.body.appendChild(d);Sfx.play('clear');if(badges&&badges.length)Sfx.play('badge',{delay:1.1});fireworks(final?60:36);if(final)setTimeout(()=>fireworks(60),700);
-  d.querySelector('#cbMap').onclick=()=>{d.remove();showScreen('map');};d.querySelector('#cbStay').onclick=()=>d.remove();}
-$('#btnHome').onclick=()=>showScreen('map');
+  if(!mid)d.querySelector('#cbMap').onclick=()=>{d.remove();showScreen('map');};d.querySelector('#cbStay').onclick=()=>d.remove();}
+/* 關卡進行到一半嗎？離開前先提醒 */
+function missionBusy(){return !$('#screenGame').hidden&&S.ctx==='mission'&&!!S.mission&&!S.qSolved&&S.objDone.some(Boolean);}
+function leaveCheck(title,go){if(!missionBusy()){go();return;}
+  openModal(`<h2>${title}</h2><p>這一關還沒完成，離開後要從頭開始。已經得到的徽章、記錄和測驗成績都會保留。</p><div class="qbtns"><button class="btnGo" id="lvStay">留下來繼續</button><button id="lvGo">離開</button></div>`);
+  $('#lvStay').onclick=closeModal;$('#lvGo').onclick=()=>{closeModal();go();};}
+$('#btnHome').onclick=()=>leaveCheck('回到城市地圖？',()=>showScreen('map'));
 /* 返回理化實驗基地：網址填在 BASE_URL；留空時回到上一頁 */
 const BASE_URL='https://applemotocycle-collab.github.io/science/#games';
 function goBase(){const go=()=>{if(BASE_URL)location.href=BASE_URL;else if(history.length>1)history.back();else location.href='../';};
-  const busy=!$('#screenGame').hidden&&S.ctx==='mission'&&S.mission&&!S.qSolved&&S.objDone.some(Boolean);
-  if(!busy){go();return;}
-  openModal(`<h2>返回理化實驗基地？</h2><p>這一關還沒完成，離開後要從頭開始。已經得到的徽章、記錄和測驗成績都會保留。</p><div class="qbtns"><button class="btnGo" id="baseStay">留下來繼續</button><button id="baseGo">離開</button></div>`);
-  $('#baseStay').onclick=closeModal;$('#baseGo').onclick=()=>{closeModal();go();};}
+  leaveCheck('返回理化實驗基地？',go);}
 $('#btnBase').onclick=goBase;
 $('#btnSfx').onclick=()=>Sfx.set(!Sfx.on);setTimeout(syncSfxBtn,0);
 
@@ -1681,101 +1815,17 @@ function takeReview(){
     openModal(`<h2>綜合複習結果</h2><p class="chall">${score} / ${T.length}</p>${T.map((t,i)=>`<p class="note ${ok[i]?'ok':'warn'}"><b>${i+1}. ${t.c}</b>　${ok[i]?'答對':'再想想'}<br>${t.why}</p>`).join('')}
       <div class="qbtns"><button class="btnGo" id="rvAgain">換數字再練一次</button><button id="rvOk">回地圖</button></div>`);
     $('#rvAgain').onclick=takeReview;$('#rvOk').onclick=()=>{closeModal();renderMap();};};}
-/* ================= 出場券、學習碼 ================= */
+/* ================= 出場券、學習成果 ================= */
 const EXITQ=['今天的實驗中，你發現 V、I、R 有什麼關係？','如果 R 不變，V 增加一倍，I 會發生什麼事？','請用自己的話解釋歐姆定律。'];
 function exitTicket(){openModal(`<h2>出場券</h2>${EXITQ.map((q,i)=>`<p style="margin:10px 0 4px"><b>${i+1}. ${q}</b></p><textarea id="ex${i}"></textarea>`).join('')}<div class="qbtns"><button class="btnGo" id="exGo">繳交</button></div>`);
   $('#exGo').onclick=()=>{const a=EXITQ.map((q,i)=>$('#ex'+i).value.trim());if(a.every(x=>!x)){$('#exGo').textContent='請至少回答一題';return;}P.exit.push({t:Date.now(),a});saveP();fireworks(18);
-    openModal(`<h2>出場券已儲存</h2><p>最後一步：到「繳交紀錄」輸入座號姓名，複製學習碼交給老師，老師才看得到你的答案。</p><div class="qbtns"><button class="btnGo" id="exNext">去繳交紀錄</button><button id="exLater">稍後</button></div>`);
+    openModal(`<h2>出場券已儲存</h2><p>最後一步：到「學習成果」輸入座號姓名，截圖交給老師，老師才看得到你的答案。</p><div class="qbtns"><button class="btnGo" id="exNext">去看學習成果</button><button id="exLater">稍後</button></div>`);
     $('#exNext').onclick=studentExport;$('#exLater').onclick=()=>{closeModal();renderMap();};};}
-function packP(){return {v:1,name:P.name,done:P.done,errors:P.errors,hints:P.hints,hintsBy:P.hintsBy,attempts:P.attempts,experiments:P.experiments,dataStage:P.dataStage,chall:P.chall,shorts:P.shorts,badges:P.badges,log:P.log.slice(-40).map(e=>[e.V,e.I,e.R]),exit:P.exit.slice(-1),pre:P.pre||null,post:P.post||null,review:P.review?{best:P.review.best,n:P.review.n,by:P.review.by}:null};}
-function encode(o){return 'OHM1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));}
-function decode(s){s=s.trim();if(!s.startsWith('OHM1:'))return null;try{return JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))));}catch(e){return null;}}
-function studentExport(){openModal(`<h2>繳交學習紀錄</h2><p>輸入座號姓名，複製學習碼交給老師。</p><input id="stName" placeholder="座號＋姓名" value="${esc(P.name||'')}" style="width:100%"><p></p><textarea id="stCode" readonly></textarea><div class="qbtns"><button class="btnGo" id="stCopy">複製學習碼</button></div>`);
-  const upd=()=>{P.name=$('#stName').value.trim();saveP();$('#stCode').value=encode(packP());$('#stCopy').textContent='複製學習碼';};upd();$('#stName').oninput=upd;
-  $('#stCopy').onclick=async()=>{if(!P.name){$('#stName').focus();$('#stCopy').textContent='請先輸入座號姓名';return;}const t=$('#stCode');t.select();try{await navigator.clipboard.writeText(t.value);$('#stCopy').textContent='已複製';}catch(e){try{document.execCommand('copy');$('#stCopy').textContent='已複製';}catch(_){$('#stCopy').textContent='請長按文字框手動複製';}}};}
-/* ================= 教師模式 ================= */
-let CLASS=[];let TTAB='me';let IMPMSG='';
-function cleanTest(t,k){if(!t||typeof t!=='object'||!Array.isArray(t.ans))return null;const ans=t.ans.slice(0,TEST[k].length).map(x=>Number.isInteger(x)&&x>=0&&x<4?x:null);return {ans,score:ans.filter((x,i)=>x===TEST[k][i].a).length};}
-function cleanRec(r){if(!r||typeof r!=='object')return null;const o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};const nm=(x)=>{const v=+x;return isFinite(v)&&v>=0?v:0;};
-  const numMap=x=>{const out={};for(const [k,v] of Object.entries(o(x)))out[String(k).slice(0,40)]=nm(v);return out;};
-  const done={};for(const [k,v] of Object.entries(o(r.done)))if(v)done[k]=true;
-  return {name:String(r.name||'').slice(0,40),done,errors:numMap(r.errors),hintsBy:numMap(r.hintsBy),attempts:numMap(r.attempts),hints:nm(r.hints),experiments:nm(r.experiments),dataStage:nm(r.dataStage),shorts:nm(r.shorts),
-    chall:{solved:nm(o(r.chall).solved)},badges:Array.isArray(r.badges)?r.badges.map(String).slice(0,20):[],
-    log:(Array.isArray(r.log)?r.log:[]).slice(-60).filter(x=>Array.isArray(x)&&isFinite(+x[0])&&isFinite(+x[1])).map(x=>[+x[0],+x[1],x[2]===null||x[2]===undefined||!isFinite(+x[2])?null:+x[2]]),
-    pre:cleanTest(r.pre,'pre'),post:cleanTest(r.post,'post'),
-    review:r.review&&typeof r.review==='object'?{best:Math.min(7,Math.max(0,+r.review.best||0)),n:Math.max(0,+r.review.n||0)}:null,
-    exit:(Array.isArray(r.exit)?r.exit:[]).slice(-1).filter(e=>e&&Array.isArray(e.a)).map(e=>({t:nm(e.t),a:e.a.map(x=>String(x||'').slice(0,500))}))};}
-const SUGGEST={resist_factor:'建議用不同長度、粗細的鎳鉻線做實物對照，強調一次只改一個變因。',series_R:'建議下一堂課增加「兩個相同電阻串聯前後」的對照實驗，讓學生預測後再測量。',parallel_R:'建議下一堂課增加並聯電路的實驗，比較支路電流與總電流。',battery_series:'建議用伏特計實際量 1 顆、2 顆串聯電池的電壓，建立「串聯電壓相加」的概念。',battery_parallel:'建議讓學生量並聯電池的電壓，並觀察每顆電池分擔的電流。',VIR:'建議先做「固定電阻、改變電池數」的實驗，強化 V 與 I 的關係。'};
-function analytics(recs){
-  const N=recs.length;if(!N)return {N,html:'<div class="empty">尚無資料。</div>',text:'尚無資料，無法產生摘要。'};
-  const types=Object.keys(ERR_LABEL);const errN={};types.forEach(t=>errN[t]=recs.filter(r=>(r.errors||{})[t]>0).length);
-  const top=types.slice().sort((a,b)=>errN[b]-errN[a]);
-  const found=recs.filter(r=>r.dataStage>=4).length;
-  const doneN=MISSIONS.map(m=>({m,n:recs.filter(r=>(r.done||{})[m.id]).length,att:recs.reduce((s,r)=>s+((r.attempts||{})[m.id]||0),0)/N,h:recs.reduce((s,r)=>s+((r.hintsBy||{})[m.id]||0),0)}));
-  const exp=recs.reduce((s,r)=>s+(r.experiments||0),0)/N,hints=recs.reduce((s,r)=>s+(r.hints||0),0)/N;
-  const who=N===1?'這位學生':`本班 ${N} 位學生中，`;
-  const lines=[];
-  if(errN[top[0]]>0)lines.push(N===1?`這位學生在「${ERR_LABEL[top[0]]}」出現過 ${recs[0].errors[top[0]]} 次概念錯誤。`:`${who}有 ${errN[top[0]]} 位學生在「${ERR_LABEL[top[0]]}」出現概念錯誤。`);
-  else lines.push('目前紀錄中沒有出現概念錯誤。');
-  lines.push(N===1?(found?'已從自己的數據中發現 V = IR。':'尚未完成數據規律探究。'):`${found} 位學生已從自己的數據中發現 V = IR。`);
-  const tried=doneN.filter(d=>d.att>0);if(tried.length){const hard=tried.slice().sort((a,b)=>(b.att-b.n/N)-(a.att-a.n/N))[0];lines.push(`嘗試次數最多的任務是「${hard.m.name}」（平均 ${hard.att.toFixed(1)} 次，完成 ${hard.n}/${N}）。`);}
-  lines.push(`平均每人 ${exp.toFixed(1)} 次實驗紀錄、使用提示 ${hints.toFixed(1)} 次。`);
-  if(errN[top[0]]>0)lines.push(SUGGEST[top[0]]);
-  const pres=recs.filter(r=>r.pre),posts=recs.filter(r=>r.post);
-  const avg=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length):null;
-  const preA=avg(pres.map(r=>r.pre.score)),postA=avg(posts.map(r=>r.post.score));
-  const both=recs.filter(r=>r.pre&&r.post),gain=avg(both.map(r=>r.post.score-r.pre.score));
-  {const rv=recs.filter(r=>r.review&&r.review.n);if(rv.length)lines.push(`綜合複習：${rv.length} 人做過，最高分平均 ${avg(rv.map(r=>r.review.best)).toFixed(1)}／7，平均練了 ${avg(rv.map(r=>r.review.n)).toFixed(1)} 次。`);}
-  if(preA!==null||postA!==null)lines.push(`前測平均 ${preA===null?'—':preA.toFixed(1)}／5，後測平均 ${postA===null?'—':postA.toFixed(1)}／5${gain!==null?`（${both.length} 人兩次都有做，平均進步 ${gain>=0?'+':''}${gain.toFixed(1)} 題）`:''}。`);
-  const itemRate=(k,i,arr)=>arr.length?arr.filter(r=>r[k].ans[i]===TEST[k][i].a).length/arr.length:null;
-  const testHTML=(pres.length||posts.length)?`<h3 style="margin:14px 0 4px;font-size:15px">前後測各概念答對率</h3><div class="tblWrap" style="max-height:none"><table><thead><tr><th class="l">概念</th><th>前測</th><th>後測</th></tr></thead><tbody>${TEST_C.map((c,i)=>{const a=itemRate('pre',i,pres),b=itemRate('post',i,posts);return `<tr><td class="l">${c}</td><td>${a===null?'—':Math.round(a*100)+'%'}</td><td>${b===null?'—':Math.round(b*100)+'%'}</td></tr>`;}).join('')}</tbody></table></div>`:'';
-  const maxE=Math.max(1,...types.map(t=>errN[t]));
-  const html=`<div class="kpis"><div><b>${N}</b><span>學生數</span></div><div><b>${exp.toFixed(1)}</b><span>平均實驗次數</span></div><div><b>${hints.toFixed(1)}</b><span>平均提示次數</span></div><div><b>${found}</b><span>自主發現 V=IR</span></div><div><b>${preA===null?'—':preA.toFixed(1)}</b><span>前測平均（滿分 5）</span></div><div><b>${postA===null?'—':postA.toFixed(1)}</b><span>後測平均（滿分 5）</span></div></div>
-  <h3 style="margin:14px 0 4px;font-size:15px">本堂課教學摘要（依實際紀錄產生）</h3><div class="summary">${lines.join('<br>')}</div>
-  ${testHTML}<h3 style="margin:14px 0 4px;font-size:15px">常見概念錯誤（出錯學生數）</h3>${top.map(t=>`<div class="barrow"><span>${ERR_LABEL[t]}</span><span class="tr"><i style="width:${errN[t]/maxE*100}%"></i></span><span class="num">${errN[t]}</span></div>`).join('')}
-  <h3 style="margin:14px 0 4px;font-size:15px">關卡完成率</h3>${doneN.map(d=>`<div class="barrow"><span>${d.m.name}</span><span class="tr"><i style="width:${d.n/N*100}%;background:var(--ok)"></i></span><span class="num">${d.n}/${N}</span></div>`).join('')}
-  <h3 style="margin:14px 0 4px;font-size:15px">${N===1?'':'全班 '}電壓與電流關係圖</h3><div class="graph">${graphSVG(recs.flatMap(r=>(r.log||[]).map(x=>Array.isArray(x)?{V:x[0],I:x[1],R:x[2],eq:false}:x)),{teacher:true})}</div>`;
-  return {N,html,text:lines.join(' ')};}
-function teacher(){
-  const tabs=[['me','這台裝置'],['class','全班分析'],['lesson','課堂模式'],['exit','出場券']];
-  const body=()=>{
-    if(TTAB==='me'){const me=Object.assign({},P);const a=analytics([me]);
-      return `<p style="color:var(--mute);margin-top:0">顯示這台裝置目前學生的紀錄${P.name?`（${esc(P.name)}）`:''}。</p>${a.html}
-      <h3 style="font-size:15px">實驗數據（最近 20 筆）</h3><div class="tblWrap">${P.log.length?`<table><thead><tr><th class="l">#</th><th>V</th><th>I</th><th>R</th><th class="l">來源</th></tr></thead><tbody>${P.log.slice(-20).reverse().map(e=>`<tr><td class="l">${e.n}</td><td>${f2(e.V)}</td><td>${f3(e.I)}</td><td>${e.bulb?'燈泡':e.R===null?'?':e.R}</td><td class="l">${srcName(e.m)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">尚無數據</div>'}</div>
-      <div class="qbtns"><button class="small" id="tReset">重設這台裝置的所有進度</button></div>`;}
-    if(TTAB==='class'){const a=analytics(CLASS);
-      return `<p style="margin-top:0">請學生在地圖頁按「繳交學習紀錄」，把學習碼交給你。把全部學習碼貼在下面（一行一個），就能彙整全班。</p><textarea id="tCodes" placeholder="OHM1:..."></textarea><div class="qbtns"><button class="btnGo" id="tImport">彙整全班</button><span id="tMsg" style="color:var(--mute);font-size:13px">${IMPMSG}</span></div>
-      ${CLASS.length?`<p style="font-size:13px;color:var(--mute)">已彙整：${CLASS.map(r=>esc(r.name||'未命名')).join('、')}</p>`:''}${a.html}`;}
-    if(TTAB==='lesson'){return `<p style="margin-top:0">建議用兩節課完成。選擇節次後按「開始計時」，頂部會顯示目前階段與剩餘時間。小探挑戰（至少 1 題）建議當回家作業，課堂時間不夠時也可以這樣處理。</p><div class="tabs">${[['p1','第一節：探究與發現'],['p2','第二節：串並聯應用']].map(([k,t])=>`<button class="small" data-plan="${k}" aria-pressed="${LESSON.plan===k}">${t}</button>`).join('')}</div>
-      <ol class="plan">${planFor(LESSON.plan).map(p=>`<li><b>${p[1]} 分</b><span>${p[0]}</span></li>`).join('')}</ol>
-      <div class="qbtns"><button class="btnGo" id="tStart">${LESSON.start?'重新開始計時':'開始計時'}</button>${LESSON.start?'<button id="tStop">停止計時</button>':''}<button id="tExit">顯示出場券</button></div>`;}
-    if(TTAB==='exit'){const ex=P.exit.slice().reverse();const cl=CLASS.filter(r=>r.exit&&r.exit.length);
-      return `<p style="margin-top:0;color:var(--mute)">出場券題目：</p><ol>${EXITQ.map(q=>`<li>${q}</li>`).join('')}</ol>
-      ${cl.length?`<h3 style="font-size:15px">全班回覆</h3>${cl.map(r=>`<div class="summary" style="margin-bottom:8px"><b>${esc(r.name||'未命名')}</b><br>${r.exit[r.exit.length-1].a.map((x,i)=>`${i+1}. ${esc(x||'—')}`).join('<br>')}</div>`).join('')}`:''}
-      <h3 style="font-size:15px">這台裝置的回覆</h3>${ex.length?ex.map(e=>`<div class="summary" style="margin-bottom:8px">${e.a.map((x,i)=>`${i+1}. ${esc(x||'—')}`).join('<br>')}</div>`).join(''):'<div class="empty">尚無回覆</div>'}`;}};
-  const draw=()=>{openModal(`<h2>教師模式</h2><div class="tabs">${tabs.map(([k,t])=>`<button class="small" data-tab="${k}" aria-pressed="${TTAB===k}">${t}</button>`).join('')}</div><div id="tBody">${body()}</div>`);
-    document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{TTAB=b.dataset.tab;draw();});
-    if($('#tReset'))$('#tReset').onclick=()=>{if(confirm('確定要清除這台裝置的所有進度與數據嗎？')){P=defP();saveP();renderMap();draw();}};
-    if($('#tImport'))$('#tImport').onclick=()=>{const toks=$('#tCodes').value.split(/\s+/).filter(t=>t.startsWith('OHM1:'));const seen=new Set();let bad=0,dup=0;const rows=[];
-      for(const t of toks){const r=cleanRec(decode(t));if(!r){bad++;continue;}const key=r.name?'n:'+r.name:'c:'+t;if(seen.has(key)){dup++;const i=rows.findIndex(x=>(x.name?'n:'+x.name:'')===key);if(i>=0)rows[i]=r;continue;}seen.add(key);rows.push(r);}
-      CLASS=rows;IMPMSG=`讀到 ${rows.length} 份${dup?`（${dup} 份重複，已保留最新一份）`:''}${bad?`，${bad} 份無法讀取`:''}`;draw();};
-    document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{LESSON.plan=b.dataset.plan;draw();});
-    if($('#tStart'))$('#tStart').onclick=()=>{LESSON.start=Date.now();tickLesson();draw();};
-    if($('#tStop'))$('#tStop').onclick=()=>{LESSON.start=null;tickLesson();draw();};
-    if($('#tExit'))$('#tExit').onclick=exitTicket;};
-  draw();}
-$('#btnTeacher').onclick=teacher;
-/* ================= 課堂模式 ================= */
-const LESSON={plan:'p1',start:null};
-function planFor(k){return {
-  p1:[['前測（5 題）',5],['第 0 關：學會接電路與儀表',8],['第 1 關：記錄數據、發現 V = IR',20],['第 2 關：電池串聯',7],['小結＋出場券',5]],
-  p2:[['第 3 關：電池並聯',6],['第 4、5 關：電阻串聯、並聯',14],['第 6 關：偵探推理',6],['第 7 關：電阻工坊',9],['綜合複習＋後測',10]]}[k];}
-function tickLesson(){const b=$('#classBanner');if(!LESSON.start){b.hidden=true;return;}
-  const plan=planFor(LESSON.plan);let t=(Date.now()-LESSON.start)/60000,i=0;while(i<plan.length&&t>=plan[i][1]){t-=plan[i][1];i++;}
-  if(i>=plan.length){b.hidden=false;b.textContent=LESSON.plan==='p1'?'課堂時間結束：請完成出場券':'課堂時間結束：請完成後測並繳交紀錄';return;}
-  const left=plan[i][1]-t;b.hidden=false;b.textContent=`${plan[i][0].split('：')[0]}　剩 ${Math.floor(left)}:${String(Math.floor(left%1*60)).padStart(2,'0')}`;}
-setInterval(tickLesson,1000);
-
+function studentExport(){const n=CITY.filter(m=>P.done[m.id]).length,ex=P.exit[P.exit.length-1];const sc=(x,t)=>x?`${x.score} / ${t}`:'未做';
+  openModal(`<h2>學習成果</h2><p>輸入座號姓名，再截圖交給老師。</p><input id="stName" placeholder="座號＋姓名" aria-label="座號姓名" value="${esc(P.name||'')}" style="width:100%">
+  <div class="qdata"><table><tbody>${[['完成關卡',`${n} / ${CITY.length}`],['關卡題目第一次就答對',firstStat().n?`${firstStat().ok} / ${firstStat().n} 題`:'—'],['小探挑戰',`${P.chall.solved} 題`],['前測',sc(P.pre,5)],['後測',sc(P.post,5)],['綜合複習最高分',P.review?`${P.review.best} / 7`:'未做']].map(([a,b])=>`<tr><td style="text-align:left">${a}</td><td class="hl">${b}</td></tr>`).join('')}</tbody></table></div>
+  ${ex?`<p class="note"><b>出場券</b><br>${ex.a.map((x,i)=>`${i+1}. ${esc(x||'—')}`).join('<br>')}</p>`:''}<div class="qbtns"><button class="btnGo" id="stOk">完成</button></div>`);
+  $('#stName').oninput=()=>{P.name=$('#stName').value.trim();saveP();};$('#stOk').onclick=closeModal;}
 /* ================= 觸控快速點擊 =================
    平板上手指一放開就觸發按鈕，不必等瀏覽器的 click；
    也避免剛拖完元件時，下一次點擊被瀏覽器吃掉。 */
