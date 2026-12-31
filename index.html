@@ -1251,7 +1251,7 @@ function quizAnswer(i,val){
   noteFirst(k,ok);
   S.qzVal=q.opts?null:{k,v:val};
   if(ok){Sfx.play('correct');S.qLock=true;S.qfb={k,ok:true,t:q.right,pick:val};renderMission();
-    setTimeout(()=>{S.qLock=false;S.qfb=null;S.qzVal=null;S.quizOk[i]=true;note(q.right,'ok');if(q.onRight)q.onRight();evaluate();renderMission();},QA_FAST?0:1100);return;}
+    setTimeout(()=>{S.qLock=false;S.qfb=null;S.qzVal=null;S.quizOk[i]=true;note(q.right,'ok');if(q.onRight)q.onRight();evaluate();renderMission();},1100);return;}
   if(q.err)addErr(q.err);Sfx.play('wrong');
   const d=(q.diag&&q.diag(v))||'';let msg=d;
   if(q.opts){const bad=S.qzBad[k]=S.qzBad[k]||[];bad.push(val);
@@ -1264,7 +1264,6 @@ function quizAnswer(i,val){
   if(t.work){S.qfb=null;S.qzVal=null;renderMission();showCard();return;}
   S.qfb={k,ok:false,t:msg};renderMission();fbShake();}
 /* 答題結果直接顯示在題目卡裡（答對：綠色「答對了」；答錯：卡片搖一下＋紅色說明，保留剛才輸入的數字） */
-const QA_FAST=/[?&]qa=1/.test(location.search);
 function fbHTML(k){const f=S.qfb;if(!f||f.k!==k)return '';return `<div class="qfb ${f.ok?'ok':'no'}" role="status"><b>${f.ok?'答對了':'還不對'}</b><span>${f.t}</span></div>`;}
 function fbShake(){const c=askCard();if(!c)return;const fb=c.querySelector('.qfb');if(fb)fb.scrollIntoView({block:'nearest'});askShake(c);const inp=c.querySelector('#qzIn,#qIn');if(inp&&!matchMedia('(hover:none)').matches){inp.focus();inp.select();}}
 const WIDE=()=>matchMedia('(orientation:landscape) and (min-width:981px)').matches;
